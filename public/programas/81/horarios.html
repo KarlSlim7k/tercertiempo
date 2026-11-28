@@ -164,13 +164,24 @@
     .big-final .club{flex-direction:column;text-align:center;font-size:44px}
     .big-final .club img{width:270px;height:270px}
     .big-final .game{padding:28px 22px}
+    .two{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-content:start}
+    .standings{width:100%;border-collapse:collapse;table-layout:fixed}
+    .standings th{font:600 12px/1 "Oswald",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);padding:9px 10px;border-bottom:2px solid rgba(230,181,74,.48)}
+    .standings td{padding:9px 10px;border-bottom:1px solid var(--line-soft);font:700 17px/1.05 "Oswald",sans-serif;text-transform:uppercase}
+    .standings tr:last-child td{border-bottom:0}
+    .standings .c{text-align:center}
+    .standings .pos{width:12%;text-align:center;color:var(--gold)}
+    .standings .team{width:44%}
+    .standings .num{width:14%;text-align:center}
+    .standings .pts{color:var(--gold);font-size:20px}
+    .standings .lead td{color:var(--gold)}
   </style>
 </head>
 <body>
   <main class="stage" id="stage">
     <header class="topbar">
       <div class="brand"><div class="logo-box crea-logo"><img data-logo="crea" alt="CREA Contenidos"></div><div><div class="kicker">Programa 81</div><div class="title">Programa 81 · Cartelera y Jornada 14</div><div class="sub">Duatlón · Béisbol · Primera Especial J-14</div></div></div>
-      <div class="top-right"><div class="counter" id="counter">1 / 6</div><div class="logo-box tt-logo"><img data-logo="tercer" alt="Tercer Tiempo"></div></div>
+      <div class="top-right"><div class="counter" id="counter">1 / 7</div><div class="logo-box tt-logo"><img data-logo="tercer" alt="Tercer Tiempo"></div></div>
     </header>
 
     <section class="slide active" data-slide="0">
@@ -202,6 +213,35 @@
       <div class="games stagger big-final">
         <div class="game"><div class="club "><img src="img/rancho.jpg" alt="Rancho San Miguel"><div>Rancho San Miguel<small>RSM</small></div></div><div class="when2">Domingo 29<b>11:00</b>A.M.</div><div class="club "><img src="img/petroleros.jpg" alt="Petroleros"><div>Petroleros<small>de Tenextepec</small></div></div></div>
       </div>
+    </section>
+
+    <section class="slide" data-slide="tabla">
+      <div class="eyebrow">Primera Fuerza Especial · Tras Jornada 13</div><h2 class="slide-title">TABLA DE POSICIONES</h2><p class="slide-sub">Clasificación completa antes de la Jornada 14.</p>
+      <div class="two">
+        <div class="table-wrap"><table class="standings"><thead><tr><th class="pos">Pos</th><th>Equipo</th><th class="num">PJ</th><th class="num">Pts</th><th class="num">DG</th></tr></thead><tbody>
+          <tr class="lead"><td class="pos">1</td><td class="team">Sor Juana</td><td class="num">12</td><td class="num pts">29</td><td class="num">+23</td></tr>
+          <tr><td class="pos">2</td><td class="team">Galaxi</td><td class="num">12</td><td class="num pts">26</td><td class="num">+17</td></tr>
+          <tr><td class="pos">3</td><td class="team">Real Victoria</td><td class="num">12</td><td class="num pts">25</td><td class="num">+14</td></tr>
+          <tr><td class="pos">4</td><td class="team">Red Bull&#39;s</td><td class="num">12</td><td class="num pts">23</td><td class="num">+13</td></tr>
+          <tr><td class="pos">5</td><td class="team">Arsenal</td><td class="num">12</td><td class="num pts">22</td><td class="num">+5</td></tr>
+          <tr><td class="pos">6</td><td class="team">Juárez F.C.</td><td class="num">11</td><td class="num pts">22</td><td class="num">+4</td></tr>
+          <tr><td class="pos">7</td><td class="team">Halcones</td><td class="num">12</td><td class="num pts">21</td><td class="num">+5</td></tr>
+          <tr><td class="pos">8</td><td class="team">Dep. Guerrero</td><td class="num">12</td><td class="num pts">20</td><td class="num">+11</td></tr>
+          <tr><td class="pos">9</td><td class="team">Molinos</td><td class="num">12</td><td class="num pts">20</td><td class="num">−1</td></tr>
+        </tbody></table></div>
+        <div class="table-wrap"><table class="standings"><thead><tr><th class="pos">Pos</th><th>Equipo</th><th class="num">PJ</th><th class="num">Pts</th><th class="num">DG</th></tr></thead><tbody>
+          <tr><td class="pos">10</td><td class="team">Liverpool</td><td class="num">12</td><td class="num pts">19</td><td class="num">+2</td></tr>
+          <tr><td class="pos">11</td><td class="team">Sabinal</td><td class="num">12</td><td class="num pts">18</td><td class="num">+1</td></tr>
+          <tr><td class="pos">12</td><td class="team">Micheleros</td><td class="num">12</td><td class="num pts">17</td><td class="num">−4</td></tr>
+          <tr><td class="pos">13</td><td class="team">Aferrados</td><td class="num">12</td><td class="num pts">10</td><td class="num">−4</td></tr>
+          <tr><td class="pos">14</td><td class="team">Pinochos</td><td class="num">11</td><td class="num pts">8</td><td class="num">−19</td></tr>
+          <tr><td class="pos">15</td><td class="team">Ranger&#39;s</td><td class="num">11</td><td class="num pts">7</td><td class="num">−5</td></tr>
+          <tr><td class="pos">16</td><td class="team">Tiburones</td><td class="num">11</td><td class="num pts">7</td><td class="num">−13</td></tr>
+          <tr><td class="pos">17</td><td class="team">Manchester</td><td class="num">12</td><td class="num pts">6</td><td class="num">−23</td></tr>
+          <tr><td class="pos">18</td><td class="team">Bad&#39;s</td><td class="num">12</td><td class="num pts">3</td><td class="num">−31</td></tr>
+        </tbody></table></div>
+      </div>
+      <div class="source-note">Juárez F.C., Pinochos, Ranger&#39;s y Tiburones tienen 11 partidos; los demás, 12</div>
     </section>
 
     <section class="slide" data-slide="rol-1">
