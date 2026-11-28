@@ -1,0 +1,16 @@
+{
+  "id": "pfe-j14",
+  "nombre": "Jornada 14",
+  "liga": "Primera Fuerza Especial",
+  "programa_resultados": 82,
+  "partidos": [
+    {"orden": 1, "local": "Pinochos", "visitante": "Aferrados", "pos_local": 13, "pos_visitante": 15, "pts_local": 8, "pts_visitante": 7, "inicio": "2026-11-28T19:00:00-06:00", "campo": "Estadio"},
+    {"orden": 2, "local": "Liverpool", "visitante": "Micheleros", "pos_local": 9, "pos_visitante": 12, "pts_local": 18, "pts_visitante": 14, "inicio": "2026-11-29T09:00:00-06:00", "campo": "La Gloria"},
+    {"orden": 3, "local": "Arsenal", "visitante": "Halcones", "pos_local": 5, "pos_visitante": 8, "pts_local": 22, "pts_visitante": 20, "inicio": "2026-11-29T08:00:00-06:00", "campo": "Fco. I. Madero"},
+    {"orden": 4, "local": "Manchester", "visitante": "Sor Juana", "pos_local": 17, "pos_visitante": 1, "pts_local": 6, "pts_visitante": 26, "inicio": "2026-11-29T12:00:00-06:00", "campo": "Fco. I. Madero"},
+    {"orden": 5, "local": "Dep. Guerrero", "visitante": "Juárez F.C.", "pos_local": 6, "pos_visitante": 4, "pts_local": 20, "pts_visitante": 22, "inicio": "2026-11-29T08:00:00-06:00", "campo": "Vicente Gro."},
+    {"orden": 6, "local": "Galaxi", "visitante": "Ranger's", "pos_local": 2, "pos_visitante": 14, "pts_local": 23, "pts_visitante": 7, "inicio": "2026-11-29T11:00:00-06:00", "campo": "La Gloria"},
+    {"orden": 7, "local": "Real Victoria", "visitante": "Molinos", "pos_local": 3, "pos_visitante": 10, "pts_local": 22, "pts_visitante": 17, "inicio": "2026-11-29T08:00:00-06:00", "campo": "Gpe. Victoria"},
+    {"orden": 8, "local": "Tiburones", "visitante": "Sabinal", "pos_local": 16, "pos_visitante": 11, "pts_local": 7, "pts_visitante": 15, "inicio": "2026-11-29T08:00:00-06:00", "campo": "Estadio"}
+  ]
+}

@@ -342,6 +342,16 @@ export const PROGRAMAS = [
       analisis: 'programas/79/analisis.html',
     },
   },
+  {
+    numero: 81,
+    titulo: 'Programa 81',
+    liga: 'Emmanuel Aguilar, duatleta · Playoffs béisbol infantil · Gran final de Las Vigas · Primera Fuerza Especial J-14 · Quiniela',
+    decks: {
+      horarios: 'programas/81/horarios.html',
+      resultados: null,
+      analisis: 'programas/81/analisis.html',
+    },
+  },
 ]
 
 export function ultimoPrograma() {

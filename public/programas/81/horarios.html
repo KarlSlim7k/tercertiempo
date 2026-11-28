@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Programa 81 de Tercer Tiempo: Emmanuel Aguilar, playoffs de béisbol infantil, juego 2 de la gran final de Las Vigas y rol de la Jornada 14 de la Primera Fuerza Especial.">
+  <title>Programa 81 · Horarios · Tercer Tiempo</title>
+  <link rel="icon" href="../../favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../52/deck.css">
+  <style>
+    :root{--sky:#7cc4ff}
+    .slide{padding:16px 44px 54px}
+    .eyebrow{font-size:16px;margin-bottom:6px}
+    .slide-title{font-size:46px;margin-bottom:4px}
+    .slide-sub{font-size:20px;line-height:1.25;margin-bottom:10px}
+    .grp{font:600 19px/1 "Oswald",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:16px 0 8px}
+    .star{color:var(--rose);font-size:18px;margin-left:6px}
+    @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+    @keyframes grow{from{width:0}to{width:var(--w)}}
+    @keyframes growY{from{height:0}to{height:var(--h)}}
+    @keyframes glow{from{background:rgba(230,181,74,.04)}to{background:rgba(230,181,74,.2)}}
+    @keyframes pop{0%{opacity:0;transform:scale(.6)}70%{transform:scale(1.06)}100%{opacity:1;transform:scale(1)}}
+    .slide.active .eyebrow,.slide.active .slide-title,.slide.active .slide-sub{animation:rise .5s ease both}
+    .slide.active .slide-sub{animation-delay:.08s}
+    .slide.active tbody tr{animation:rise .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 90ms + 180ms)}
+    .slide.active tbody tr.hot td{animation:glow 1.4s ease-in-out 1s infinite alternate}
+    .slide.active .stagger > *{animation:rise .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 100ms + 200ms)}
+    .slide.active .cover-kicker,.slide.active .cover h1,.slide.active .cover-copy,.slide.active .rule{animation:rise .6s ease both}
+    .slide.active .cover h1{animation-delay:.15s}
+    .slide.active .cover-copy{animation-delay:.35s}
+    .slide.active .cover-item{animation:rise .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 120ms + 300ms)}
+    .cover h1{font-size:76px}
+    .cover-copy{font-size:24px}
+    .cover-item{font-size:21px}
+    /* Tarjeta base */
+    .card{border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,var(--panel-2),var(--panel));padding:10px 20px;box-shadow:0 5px 28px rgba(0,0,0,.22)}
+    .card h3{font:600 16px/1 "Oswald",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;display:flex;justify-content:space-between;gap:12px}
+    .card h3 span{color:var(--dimmer);letter-spacing:.1em}
+
+    /* Duelo: dos paneles con la forma reciente */
+    .duel{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .fp{border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,var(--panel-2),var(--panel));padding:10px 14px 12px;box-shadow:0 5px 28px rgba(0,0,0,.22)}
+    .fp.l{border-top:5px solid var(--gold)}
+    .fp.r{border-top:5px solid var(--sky)}
+    .fh{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+    .fh .role{display:block;font:700 14px/1 "Oswald",sans-serif;letter-spacing:.3em;text-transform:uppercase}
+    .fp.l .role{color:var(--gold)}.fp.r .role{color:var(--sky)}
+    .fh .nm{display:block;font:700 40px/1.05 "Oswald",sans-serif;text-transform:uppercase;margin-top:2px}
+    .fmeta{text-align:right;font:600 19px/1.1 "Oswald",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+    .fmeta b{font-size:30px;color:var(--cream);margin-right:2px}
+    .fmeta span{display:block;color:var(--gold);font-size:22px}
+    .fl{display:flex;align-items:baseline;gap:14px;margin:8px 0 7px;font:700 17px/1 "Oswald",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+    .fl span{margin-right:auto}
+    .fl em{font-style:normal;font-size:22px;letter-spacing:.06em}
+    .fl .a{color:var(--green)}.fl .b{color:var(--amber)}.fl .c{color:var(--rose)}
+    .fgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+    .fm{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 3px 6px;border-radius:10px;border:1px solid;text-align:center}
+    .fm .fj{font:600 13px/1 "Oswald",sans-serif;letter-spacing:.14em;color:var(--dimmer)}
+    .fm .fr{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 17px/1 "Oswald",sans-serif;color:#0b1220}
+    .fm b{font:700 27px/1 "Oswald",sans-serif;letter-spacing:.02em}
+    .fm .fo{font:600 14px/1.1 "Oswald",sans-serif;letter-spacing:.02em;text-transform:uppercase;color:var(--cream);min-height:31px;display:flex;align-items:center}
+    .fm i{font:600 11px/1 "Oswald",sans-serif;font-style:normal;letter-spacing:.14em;color:var(--dimmer)}
+    .fm.g{border-color:rgba(95,210,139,.5);background:rgba(95,210,139,.1)}.fm.g .fr{background:var(--green)}.fm.g b{color:var(--green)}
+    .fm.e{border-color:rgba(233,196,106,.5);background:rgba(233,196,106,.1)}.fm.e .fr{background:var(--amber)}.fm.e b{color:var(--amber)}
+    .fm.p{border-color:rgba(255,133,133,.5);background:rgba(255,133,133,.1)}.fm.p .fr{background:var(--rose)}.fm.p b{color:var(--rose)}
+
+    /* Abajo: barras + lectura */
+    .lower{flex:1;min-height:0;display:grid;grid-template-columns:1.55fr 1fr;gap:14px;margin-top:12px}
+    .vs-row{display:grid;grid-template-columns:62px 1fr 168px 1fr 62px;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid var(--line-soft)}
+    .vs-row:last-child{border-bottom:0}
+    .vs-lbl{font:600 17px/1.1 "Oswald",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);text-align:center}
+    .vs-val{font:700 29px/1 "Oswald",sans-serif;color:var(--dimmer)}
+    .vs-val.l{text-align:right}.vs-val.r{text-align:left}
+    .vs-val.win{color:var(--cream)}
+    .vs-track{height:22px;border-radius:5px;background:rgba(255,255,255,.06);display:flex}
+    .vs-track.l{justify-content:flex-end}
+    .vs-track i{display:block;height:100%;border-radius:5px;width:var(--w)}
+    .vs-track.l i{background:linear-gradient(270deg,#f0c75a,#b8862a)}
+    .vs-track.r i{background:linear-gradient(90deg,#9fd6ff,#4a8fd0)}
+    .vs-track i.lose{opacity:.4}
+    .read{display:flex;flex-direction:column;justify-content:center;border-left:6px solid var(--amber)}
+    .read.l{border-left-color:var(--gold)}.read.r{border-left-color:var(--sky)}
+    .read h3{margin-bottom:8px}
+    .vd{font:700 31px/1.05 "Oswald",sans-serif;text-transform:uppercase;letter-spacing:.03em;color:var(--amber)}
+    .read.l .vd,.sum.l .vd{color:var(--gold)}.read.r .vd,.sum.r .vd{color:var(--sky)}
+    .read p{font-size:19px;line-height:1.35;color:var(--cream);margin-top:8px}
+    .foot{font:600 13px/1.2 "Oswald",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--dimmer);text-align:right;margin-top:8px}
+
+    /* Resumen */
+    .sums{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-content:center}
+    .sum{border:1px solid var(--line);border-top:6px solid var(--amber);border-radius:16px;background:linear-gradient(180deg,var(--panel-2),var(--panel));padding:22px 20px;text-align:center;box-shadow:0 8px 32px rgba(0,0,0,.25)}
+    .sum.l{border-top-color:var(--gold)}.sum.r{border-top-color:var(--sky)}
+    .sum .sw{font:700 17px/1 "Oswald",sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--dim)}
+    .sum .st{margin:16px 0 14px;font:700 34px/1.12 "Oswald",sans-serif;text-transform:uppercase}
+    .sum .st span{display:block}
+    .sum .st em{display:block;font-style:normal;font-size:18px;letter-spacing:.3em;color:var(--dimmer);margin:2px 0}
+    .sum .vd{font-size:30px;padding:10px 6px;border-radius:10px;background:rgba(255,255,255,.06);min-height:84px;display:flex;align-items:center;justify-content:center}
+    .sum .sf{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+    .sum .sf b{display:block;font:700 46px/1 "Oswald",sans-serif;color:var(--cream)}
+    .sum .sf small{display:block;font:600 13px/1.2 "Oswald",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--dimmer);margin-top:3px}
+    .sum .sf i{display:block;font:600 17px/1.1 "Oswald",sans-serif;font-style:normal;text-transform:uppercase;color:var(--dim);margin-top:5px}
+
+    /* Quiniela */
+    .qn{width:100%;border-collapse:collapse;table-layout:fixed}
+    .qn th{font:600 15px/1 "Oswald",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);padding:8px 4px;border-bottom:2px solid rgba(230,181,74,.48);text-align:center}
+    .qn th.pl{line-height:1.1}
+    .qn th.pl small{display:block;font:700 19px/1 "Oswald",sans-serif;letter-spacing:.06em;color:var(--cream);margin-top:4px}
+    .qn th.pl.first small{color:var(--gold)}
+    .qn td{padding:4px 4px;border-bottom:1px solid var(--line-soft);font:700 24px/1 "Oswald",sans-serif;text-transform:uppercase;text-align:center;letter-spacing:.02em}
+    .qn tr:last-child td{border-bottom:0}
+    .qn .ps{color:var(--dimmer);font-size:19px}
+    .qn .loc{text-align:right}.qn .vis{text-align:left}
+    .qn .pt{color:var(--gold);font-size:21px}
+    .qn .vsx{color:var(--dimmer);font-size:16px}
+    .qn .when{font-size:19px;color:var(--dim);letter-spacing:.04em}
+    .qn .box{display:block;height:28px;margin:0 auto;width:92px;border:2px dashed rgba(230,181,74,.45);border-radius:8px;background:rgba(255,255,255,.03)}
+    .qn tr.hot td{background:rgba(230,181,74,.1)}
+    .qn tr.hot td:first-child{box-shadow:inset 5px 0 0 var(--rose)}
+    .rules{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px}
+    .rule-c{border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,var(--panel-2),var(--panel));padding:10px 20px;text-align:center}
+    .rule-c .big{font:700 48px/1 "Oswald",sans-serif;color:var(--gold)}
+    .rule-c .lbl{font:600 18px/1.2 "Oswald",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--cream);margin-top:6px}
+    .rule-c p{font-size:17px;line-height:1.3;color:var(--dim);margin-top:4px}
+    .podium{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:end;flex:1;min-height:0}
+    .pod{border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,var(--panel-2),var(--panel));padding:14px 20px;text-align:center;display:flex;flex-direction:column;justify-content:center;min-height:var(--mh)}
+    .pod.first{border-color:var(--gold);box-shadow:0 8px 36px rgba(230,181,74,.22)}
+    .pod .rk{font:700 18px/1 "Oswald",sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+    .pod .pn{font:700 38px/1.1 "Oswald",sans-serif;text-transform:uppercase;margin:6px 0}
+    .pod .pp{font:700 78px/1 "Oswald",sans-serif;color:var(--gold)}
+    .pod .pp small{font-size:26px;color:var(--dim);margin-left:6px;letter-spacing:.1em}
+    .pod .pd{font:600 19px/1.3 "Oswald",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-top:8px}
+
+    .slide.active .fm{animation:pop .45s ease both;animation-delay:calc(var(--i,0) * 70ms + 450ms)}
+    .slide.active .vs-row{animation:rise .45s ease both;animation-delay:calc(var(--i,0) * 80ms + 300ms)}
+    .slide.active .vs-track i{animation:grow .9s cubic-bezier(.2,.8,.2,1) .6s both}
+    .slide.active .read{animation:rise .55s ease .7s both}
+    .slide.active .sum{animation:rise .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 140ms + 200ms)}
+    .slide.active .pod .bar{animation:growY 1s cubic-bezier(.2,.8,.2,1) .5s both}
+    .slide.active .pod{animation:rise .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 130ms + 200ms)}
+    .slide.active .rule-c{animation:pop .5s ease both;animation-delay:calc(var(--i,0) * 120ms + 200ms)}
+  
+    .schedule th{font-size:15px;padding:10px 12px}
+    .schedule td{font-size:27px;padding:15px 12px}
+    .schedule .center{font-size:23px}
+    .schedule tr.hot td{background:rgba(230,181,74,.1)}
+    .schedule tr.hot td:first-child{box-shadow:inset 5px 0 0 var(--rose)}
+    .schedule tr.sab .center{color:var(--sky)}
+    .schedule .gana{color:var(--amber);text-align:center}
+    .guest{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:18px;align-content:center}
+    .place{border:1px solid var(--line);border-top:6px solid var(--gold);border-radius:16px;background:linear-gradient(180deg,var(--panel-2),var(--panel));padding:30px 20px;text-align:center}
+    .place b{display:block;font:700 130px/1 "Oswald",sans-serif;color:var(--gold)}
+    .place span{display:block;font:600 26px/1.2 "Oswald",sans-serif;letter-spacing:.2em;text-transform:uppercase;margin-top:8px}
+    .games{flex:1;min-height:0;display:grid;gap:14px;align-content:center}
+    .game{display:grid;grid-template-columns:1fr 230px 1fr;align-items:center;gap:16px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,var(--panel-2),var(--panel));padding:14px 22px;box-shadow:0 8px 32px rgba(0,0,0,.25)}
+    .club{display:flex;align-items:center;gap:18px;font:700 36px/1.08 "Oswald",sans-serif;text-transform:uppercase}
+    .club img{width:150px;height:150px;object-fit:contain;border-radius:14px;flex:none}
+    .club small{display:block;font:600 18px/1.2 "Oswald",sans-serif;letter-spacing:.16em;color:var(--dim);margin-top:4px}
+    .club.r{flex-direction:row-reverse;text-align:right}
+    .when2{text-align:center;font:600 20px/1.35 "Oswald",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+    .when2 b{display:block;font:700 54px/1.1 "Oswald",sans-serif;color:var(--gold)}
+    .big-final .club{flex-direction:column;text-align:center;font-size:44px}
+    .big-final .club img{width:270px;height:270px}
+    .big-final .game{padding:28px 22px}
+  </style>
+</head>
+<body>
+  <main class="stage" id="stage">
+    <header class="topbar">
+      <div class="brand"><div class="logo-box crea-logo"><img data-logo="crea" alt="CREA Contenidos"></div><div><div class="kicker">Programa 81</div><div class="title">Programa 81 · Cartelera y Jornada 14</div><div class="sub">Duatlón · Béisbol · Primera Especial J-14</div></div></div>
+      <div class="top-right"><div class="counter" id="counter">1 / 6</div><div class="logo-box tt-logo"><img data-logo="tercer" alt="Tercer Tiempo"></div></div>
+    </header>
+
+    <section class="slide active" data-slide="0">
+      <div class="cover">
+        <div class="cover-inner"><div class="cover-kicker">Tercer Tiempo · Programa 81</div><h1>ESTE VIERNES<br><span>PROGRAMA 81</span></h1></div>
+        <div class="rule"></div><p class="cover-copy">Duatlón desde Abu Dhabi, béisbol infantil y gran final, la Jornada 14 de la Primera Fuerza Especial y el regreso de Don Elmer.</p>
+        <div class="cover-grid stagger"><div class="cover-item"><b>01</b>Emmanuel Aguilar · Duatleta peroteño</div><div class="cover-item"><b>02</b>Don Javier Ríos · Playoffs y gran final</div><div class="cover-item"><b>03</b>Primera Especial J-14 · Rol y análisis</div><div class="cover-item"><b>04</b>La Carrilla de Don Elmer</div></div>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="emmanuel">
+      <div class="eyebrow">Invitado · Duatlón</div><h2 class="slide-title">EMMANUEL AGUILAR</h2><p class="slide-sub">Duatleta peroteño que compitió en Abu Dhabi 2026.</p>
+      <div class="guest stagger">
+        <div class="place"><b>4.º</b><span>Lugar<br>Abu Dhabi 2026</span></div>
+        <div class="place"><b>6.º</b><span>Lugar<br>Abu Dhabi 2026</span></div>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="playoffs">
+      <div class="eyebrow">Don Javier Ríos · Liga Peroteña de Béisbol</div><h2 class="slide-title">PLAYOFFS INFANTIL</h2><p class="slide-sub">Primera edición · Categoría 11 a 12 años · Series a ganar 2 de 3 juegos · Sábado 28 de noviembre · Campos de Béisbol Madero, Perote.</p>
+      <div class="games stagger">
+        <div class="game"><div class="club "><img src="img/guerreros.jpg" alt="Guerreros"><div>Guerreros<small>del Fuerte</small></div></div><div class="when2">Sábado 28<b>10:00</b>A.M.</div><div class="club r"><img src="img/padres.jpg" alt="Padres"><div>Padres<small>Tenextepec</small></div></div></div>
+        <div class="game"><div class="club "><img src="img/cachorros.jpg" alt="Cachorros"><div>Cachorros<small>San Gerónimo</small></div></div><div class="when2">Sábado 28<b>12:30</b>P.M.</div><div class="club r"><img src="img/progreso.jpg" alt="El Progreso"><div>El Progreso<small>El Progreso</small></div></div></div>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="gran-final">
+      <div class="eyebrow">Don Javier Ríos · Liga Municipal de Las Vigas</div><h2 class="slide-title">GRAN FINAL · JUEGO 2</h2><p class="slide-sub">Domingo 29 de noviembre de 2026 · 11:00 a.m. · Campo Deportivo de Las Vigas.</p>
+      <div class="games stagger big-final">
+        <div class="game"><div class="club "><img src="img/rancho.jpg" alt="Rancho San Miguel"><div>Rancho San Miguel<small>RSM</small></div></div><div class="when2">Domingo 29<b>11:00</b>A.M.</div><div class="club "><img src="img/petroleros.jpg" alt="Petroleros"><div>Petroleros<small>de Tenextepec</small></div></div></div>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="rol-1">
+      <div class="eyebrow">Primera Fuerza Especial · J-14</div><h2 class="slide-title">ROL DE JUEGOS · PARTE 1</h2><p class="slide-sub">Cinco encuentros del domingo 29. Bad&#39;s vs Red Bull&#39;s no se juega: gana Red Bull&#39;s.</p>
+      <div class="table-wrap"><table class="schedule"><thead><tr><th>Local</th><th>Visitante</th><th>Hora</th><th>Campo</th><th>Día</th></tr></thead><tbody>
+        <tr><td>Liverpool</td><td>Micheleros</td><td class="time">9:00</td><td>La Gloria</td><td class="center">Dom</td></tr>
+        <tr class="hot"><td>Arsenal</td><td>Halcones</td><td class="time">8:00</td><td>Fco. I. Madero</td><td class="center">Dom</td></tr>
+        <tr><td>Bad&#39;s</td><td>Red Bull&#39;s</td><td class="gana" colspan="3">Gana Red Bull&#39;s</td></tr>
+        <tr><td>Manchester</td><td>Sor Juana</td><td class="time">12:00</td><td>Fco. I. Madero</td><td class="center">Dom</td></tr>
+        <tr class="hot"><td>Dep. Guerrero</td><td>Juárez F.C.</td><td class="time">8:00</td><td>Vicente Gro.</td><td class="center">Dom</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section class="slide" data-slide="rol-2">
+      <div class="eyebrow">Primera Fuerza Especial · J-14</div><h2 class="slide-title">ROL DE JUEGOS · PARTE 2</h2><p class="slide-sub">Cuatro encuentros. Pinochos vs Aferrados abre la actividad el sábado a las 19:00 en el Estadio.</p>
+      <div class="table-wrap"><table class="schedule"><thead><tr><th>Local</th><th>Visitante</th><th>Hora</th><th>Campo</th><th>Día</th></tr></thead><tbody>
+        <tr><td>Galaxi</td><td>Ranger&#39;s</td><td class="time">11:00</td><td>La Gloria</td><td class="center">Dom</td></tr>
+        <tr><td>Real Victoria</td><td>Molinos</td><td class="time">8:00</td><td>Gpe. Victoria</td><td class="center">Dom</td></tr>
+        <tr><td>Tiburones</td><td>Sabinal</td><td class="time">8:00</td><td>Estadio</td><td class="center">Dom</td></tr>
+        <tr class="hot sab"><td>Pinochos</td><td>Aferrados</td><td class="time">19:00</td><td>Estadio</td><td class="center">Sáb</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <nav class="nav"><div class="keys">Navegación: <b>←</b> <b>→</b> · <b>Espacio</b> · <b>F</b> pantalla completa</div><div class="dots" id="dots"></div></nav>
+  </main>
+  <div class="mobile-nav"><button id="prevBtn" type="button">‹ Anterior</button><button id="nextBtn" type="button">Siguiente ›</button></div>
+  <script>
+    // Índice de entrada para escalonar las animaciones
+    document.querySelectorAll('tbody tr, .stagger > *, .fgrid > *, .lower .vs-row').forEach((el) => {
+      el.style.setProperty('--i', [...el.parentElement.children].indexOf(el))
+    })
+  </script>
+  <script src="../52/logos.js"></script>
+  <script src="../52/deck.js"></script>
+</body>
+</html>
