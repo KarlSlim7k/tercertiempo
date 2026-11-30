@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Programa 82 de Tercer Tiempo: tabla comparativa de la Primera Fuerza Especial entre la Jornada 13 y la Jornada 14, movimientos y puntos sumados.">
+  <title>Programa 82 · Comparativa J-13 vs J-14 · Tercer Tiempo</title>
+  <link rel="icon" href="../../favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../52/deck.css">
+  <style>
+
+    .two{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-content:start}
+    .standings{width:100%;border-collapse:collapse;table-layout:fixed}
+    .standings th{font:600 12px/1 "Oswald",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);padding:9px 10px;border-bottom:2px solid rgba(230,181,74,.48)}
+    .standings td{padding:9px 10px;border-bottom:1px solid var(--line-soft);font:700 17px/1.05 "Oswald",sans-serif;text-transform:uppercase}
+    .standings tr:last-child td{border-bottom:0}
+    .standings .c{text-align:center}
+    .standings .pos{width:12%;text-align:center;color:var(--gold)}
+    .standings .team{width:44%}
+    .standings .num{width:14%;text-align:center}
+    .standings .pts{color:var(--gold);font-size:20px}
+    .standings .lead td{color:var(--gold)}
+    .cmp th,.cmp td{text-align:center;padding:7px 6px;font-size:16px}
+    .cmp td.team{text-align:left;width:auto}
+    .cmp th.team{text-align:left}
+    .cmp .pos{width:auto}
+    .up{color:var(--green)}
+    .down{color:var(--rose)}
+    .same{color:var(--dimmer)}
+    .tbl-grp{font:600 14px/1 "Oswald",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
+    .grp{font:600 14px/1 "Oswald",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:12px 0 8px}
+    .grp:first-child{margin-top:0}
+    .tag{display:inline-block;margin-left:10px;padding:4px 8px;border-radius:4px;background:var(--gold);color:var(--ink);font:700 11px/1 "Oswald",sans-serif;letter-spacing:.16em;vertical-align:middle}
+    .note-box{margin-top:16px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(180deg,var(--panel-2),var(--panel));padding:18px 24px}
+    .note-box .lbl{font:600 11px/1 "Oswald",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+    .note-box .val{font-size:17px;line-height:1.4;color:var(--dim)}
+    .source-note{font:600 12px/1.3 "Oswald",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);text-align:right;margin-top:11px}
+
+    /* Tarjetas de movimientos y altas/bajas */
+    .cards{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-content:start}
+    .card{border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,var(--panel-2),var(--panel));padding:18px 20px;box-shadow:0 5px 28px rgba(0,0,0,.22)}
+    .card h3{font:600 13px/1 "Oswald",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+    .mv-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line-soft);font:700 18px/1.1 "Oswald",sans-serif;text-transform:uppercase}
+    .mv-row:last-child{border-bottom:0}
+    .mv-row .delta{font-size:16px;white-space:nowrap}
+    .chips{display:flex;flex-wrap:wrap;gap:8px}
+    .chip{padding:7px 10px;border-radius:6px;border:1px solid var(--line);background:rgba(255,255,255,.04);font:600 14px/1 "Oswald",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--dim)}
+    .big{font:700 46px/1 "Oswald",sans-serif;color:var(--gold);letter-spacing:.03em}
+    .big-name{font:700 26px/1.1 "Oswald",sans-serif;text-transform:uppercase;margin-top:8px}
+    .card p{font-size:15px;line-height:1.4;color:var(--dim);margin-top:8px}
+
+    /* Barras de puntos ganados en J11 */
+    .bars{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:9px 36px;align-content:start}
+    .bar-row{display:grid;grid-template-columns:160px 1fr 58px;align-items:center;gap:10px;font:700 16px/1 "Oswald",sans-serif;text-transform:uppercase}
+    .bar-row .val{text-align:right;color:var(--gold)}
+    .bar-row .val small{display:block;font-size:11px;color:var(--dimmer);letter-spacing:.08em;font-weight:600}
+    .track{height:20px;border-radius:4px;background:var(--panel-2);overflow:hidden}
+    .fill{height:100%;width:var(--w);border-radius:4px;background:linear-gradient(90deg,#b8862a,#f0c75a)}
+    .fill.zero{background:var(--panel-2)}
+
+    /* Bloque campeón */
+    .champ-banner{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px;border:2px solid var(--gold);border-radius:16px;background:linear-gradient(180deg,var(--panel-2),var(--panel));box-shadow:0 8px 36px rgba(230,181,74,.2)}
+    .champ-kicker{font:700 14px/1 "Oswald",sans-serif;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+    .champ-title{font:800 52px/1.05 "Oswald",sans-serif;text-transform:uppercase;color:var(--cream);letter-spacing:.04em}
+    .champ-sub{font:600 20px/1.3 "Inter",sans-serif;color:var(--gold);margin-top:14px;max-width:700px}
+    .champ-desc{font-size:16px;line-height:1.5;color:var(--dim);margin-top:16px;max-width:680px}
+
+    /* Animaciones */
+    @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+    @keyframes grow{from{width:0}to{width:var(--w)}}
+    @keyframes pop{0%{opacity:0;transform:scale(.6)}70%{transform:scale(1.06)}100%{opacity:1;transform:scale(1)}}
+    .slide.active .eyebrow,.slide.active .slide-title,.slide.active .slide-sub{animation:rise .5s ease both}
+    .slide.active .slide-sub{animation-delay:.08s}
+    .slide.active tbody tr{animation:rise .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 110ms + 180ms)}
+    .slide.active .stagger > *{animation:rise .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 110ms + 220ms)}
+    .slide.active .bar-row{animation:rise .45s ease both;animation-delay:calc(var(--i,0) * 70ms + 200ms)}
+    .slide.active .fill{animation:grow 1s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 70ms + 400ms)}
+    .slide.active .big{animation:pop .6s ease .3s both}
+    .slide.active .champ-banner{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+    .slide.active .cover-kicker,.slide.active .cover h1,.slide.active .cover-copy,.slide.active .rule{animation:rise .6s ease both}
+    .slide.active .cover h1{animation-delay:.15s}
+    .slide.active .cover-copy{animation-delay:.35s}
+    .slide.active .cover-item{animation:rise .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 120ms + 300ms)}
+  
+    .results tr.hot td{background:rgba(230,181,74,.1)}
+    .results tr.hot td:first-child{box-shadow:inset 5px 0 0 var(--rose)}
+    .results tr.hot .local{color:var(--cream)}
+    .results tr.pend .local,.results tr.pend .visitor{color:var(--dimmer)}
+    .results tr.pend .score{color:var(--amber);font-size:19px;letter-spacing:.14em}
+    .cover h1{font-size:72px}
+    /* Goleo individual */
+    .sc-list{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:12px}
+    .sc-row{display:grid;grid-template-columns:78px 1fr 1.1fr 150px;align-items:center;gap:18px;padding:16px 24px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,var(--panel-2),var(--panel));box-shadow:0 5px 24px rgba(0,0,0,.22)}
+    .sc-row.first{border-color:var(--gold);box-shadow:0 8px 36px rgba(230,181,74,.2)}
+    .sc-rk{font:700 44px/1 "Oswald",sans-serif;color:var(--gold);text-align:center}
+    .sc-nm{font:700 34px/1.05 "Oswald",sans-serif;text-transform:uppercase;letter-spacing:.02em}
+    .sc-nm small{display:block;font:600 19px/1 "Oswald",sans-serif;letter-spacing:.14em;color:var(--dim);margin-top:6px}
+    .sc-bar{height:26px;border-radius:6px;background:var(--panel-2);overflow:hidden}
+    .sc-bar i{display:block;height:100%;width:var(--w);border-radius:6px;background:linear-gradient(90deg,#b8862a,#f0c75a)}
+    .sc-g{font:700 58px/1 "Oswald",sans-serif;color:var(--gold);text-align:right}
+    .sc-g small{font-size:20px;color:var(--dim);letter-spacing:.12em;margin-left:6px}
+    .slide.active .sc-row{animation:rise .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 130ms + 200ms)}
+    .slide.active .sc-bar i{animation:grow 1s cubic-bezier(.2,.8,.2,1) .6s both}
+
+    /* Tabla del descenso */
+    .desc th,.desc td{text-align:center}
+    .desc td{font-size:24px;padding:14px 8px}
+    .desc th.team,.desc td.team{text-align:left}
+    .desc td.pts{color:var(--gold);font-size:28px}
+    .desc .gap{color:var(--rose)}
+    .desc .gap.cero{color:var(--dimmer)}
+    .desc tr.zona td{background:rgba(255,133,133,.07)}
+    .desc .track{height:22px;min-width:150px}
+    .desc .fill{background:linear-gradient(90deg,#8a3a3a,#ff8585)}
+    .desc tr.safe .fill{background:linear-gradient(90deg,#b8862a,#f0c75a)}
+
+    .big-score{font:700 56px/1 "Oswald",sans-serif;color:var(--gold);letter-spacing:.04em}
+    .slide.active .big-score{animation:pop .6s ease .3s both}
+
+    .ast{color:var(--rose);margin-left:3px}
+    .results td{font-size:28px}
+    .results td.score{font-size:36px}
+    .cmp td{font-size:19px;padding:8px 6px}
+    .cmp th{font-size:13px}
+    .cmp td.pts{font-size:23px}
+    .standings td{font-size:19px;padding:8px 10px}
+    .source-note{font-size:14px}
+    .slide-sub{font-size:19px}
+    .card p{font-size:17px}
+    .note-box .val{font-size:19px}
+    .bars{gap:7px 36px}
+    .bar-row{font-size:18px}
+    /* Marcador grande */
+    .bomb{flex:1;min-height:0;display:grid;grid-template-columns:1fr auto 1fr;gap:22px;align-items:stretch}
+    .side{display:flex;flex-direction:column;justify-content:center;text-align:center;border:1px solid var(--line);border-top:6px solid var(--line);border-radius:16px;background:linear-gradient(180deg,var(--panel-2),var(--panel));padding:20px}
+    .side.win{border-color:var(--gold);box-shadow:0 8px 36px rgba(230,181,74,.22)}
+    .side .role{font:700 15px/1 "Oswald",sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--dim)}
+    .side .nm{font:700 56px/1.05 "Oswald",sans-serif;text-transform:uppercase;margin:12px 0}
+    .side.win .nm{color:var(--gold)}
+    .side .was{font:600 22px/1.4 "Oswald",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+    .side .was b{display:block;color:var(--cream);font-size:30px}
+    .sc{display:flex;align-items:center;font:700 128px/1 "Oswald",sans-serif;color:var(--gold);white-space:nowrap}
+    .slide.active .sc{animation:pop .7s ease .35s both}
+    /* Béisbol */
+    .game{display:grid;grid-template-columns:1fr 280px 1fr;align-items:center;gap:16px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,var(--panel-2),var(--panel));padding:24px 22px;box-shadow:0 8px 32px rgba(0,0,0,.25)}
+    .club{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;font:700 38px/1.08 "Oswald",sans-serif;text-transform:uppercase}
+    .club img{width:230px;height:230px;object-fit:contain;border-radius:14px}
+    .serie{text-align:center;font:600 20px/1.35 "Oswald",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+    .serie b{display:block;font:700 96px/1.1 "Oswald",sans-serif;color:var(--gold)}
+    /* ===== Diapositivas 4, 5 y 6 ===== */
+    @property --n{syntax:'<integer>';initial-value:0;inherits:false}
+    @keyframes slideL{from{opacity:0;transform:translateX(-46px)}to{opacity:1;transform:none}}
+    @keyframes fromBelow{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+    @keyframes fromAbove{from{opacity:0;transform:translateY(-34px)}to{opacity:1;transform:none}}
+    @keyframes roll{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+    @keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+    @keyframes nudgeUp{0%,100%{transform:translateY(2px)}50%{transform:translateY(-4px)}}
+    @keyframes nudgeDown{0%,100%{transform:translateY(-2px)}50%{transform:translateY(4px)}}
+    @keyframes count{from{--n:var(--from)}to{--n:var(--to)}}
+    @keyframes shine{from{background-position:140% 0}to{background-position:-60% 0}}
+    @keyframes flip{from{opacity:0;transform:rotateX(-100deg) scale(.8)}to{opacity:1;transform:none}}
+    @keyframes slam{0%{opacity:0;transform:scale(2.4) rotate(-16deg)}65%{opacity:1;transform:scale(.92) rotate(-3deg)}100%{opacity:1;transform:scale(1) rotate(-4deg)}}
+    @keyframes dimOut{from{opacity:1}to{opacity:.45}}
+    @keyframes winGlow{from{text-shadow:0 0 0 rgba(230,181,74,0)}to{text-shadow:0 0 26px rgba(230,181,74,.85)}}
+    .cnt{--n:var(--to);counter-reset:n var(--n);font-variant-numeric:tabular-nums}
+    .cnt::after{content:counter(n)}
+
+    /* 4 · Movimientos */
+    .mv-grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);gap:18px}
+    .mv-col{--c:var(--green);--bg:rgba(95,210,139,.1);display:flex;flex-direction:column;min-height:0;border:1px solid var(--line);border-top:5px solid var(--c);border-radius:14px;background:linear-gradient(180deg,var(--panel-2),var(--panel));padding:7px 14px 8px}
+    .mv-col.baja{--c:var(--rose);--bg:rgba(255,133,133,.1)}
+    .mv-h{display:flex;align-items:baseline;gap:10px;font:700 24px/1 "Oswald",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--c);padding-bottom:6px}
+    .mv-h b{margin-left:auto;font-size:30px;letter-spacing:0}.mv-h small{font-size:14px;color:var(--dimmer)}
+    .mv-list{flex:1;display:grid;grid-template-rows:repeat(6,minmax(0,1fr));gap:4px;min-height:0}
+    .mv{display:grid;grid-template-columns:62px 1fr 188px;align-items:center;gap:12px;min-height:0;border-radius:9px;background:var(--bg);padding:0 10px 0 4px}
+    .mv-d{display:flex;align-items:center;justify-content:center;gap:5px;color:var(--c);font:700 28px/1 "Oswald",sans-serif}
+    .mv-d i{font-style:normal;font-size:19px;display:inline-block}
+    .mv-t>span{display:block;font:700 23px/1.1 "Oswald",sans-serif;text-transform:uppercase}
+    .mv-t small{display:block;font:500 14px/1.2 "Inter",sans-serif;color:var(--dim)}
+    .mv-p{display:grid;grid-template-columns:48px 1fr 70px;align-items:center;gap:8px;font-family:"Oswald",sans-serif;font-weight:700}
+    .mv-p .from{font-size:23px;color:var(--dimmer);text-align:right}
+    .mv-p .line{display:block;position:relative;height:12px}
+    .mv-p .line u{position:absolute;left:0;right:6px;top:4px;height:4px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--c));transform-origin:left}
+    .mv-p .line::after{content:"";position:absolute;right:-2px;top:0;border-left:9px solid var(--c);border-top:6px solid transparent;border-bottom:6px solid transparent}
+    .mv-p .to{display:block;height:38px;overflow:hidden;border-radius:7px;background:var(--c);color:var(--ink);text-align:center}
+    .mv-p .roll{display:block;transform:translateY(-50%)}
+    .mv-p .roll em{display:block;height:38px;font:700 27px/38px "Oswald",sans-serif;font-style:normal}
+    .keep{display:flex;align-items:center;gap:16px;margin-top:10px;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:8px 14px}
+    .keep-h{flex:none;font:700 15px/1.2 "Oswald",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+    .keep-h b{font-size:24px;color:var(--cream);margin-left:4px;letter-spacing:0}
+    .keep-l{flex:1;display:flex;justify-content:space-between;gap:6px}
+    .kp{display:flex;align-items:center;gap:5px;white-space:nowrap;padding:7px 8px;border:1px solid var(--line);border-radius:7px;font:600 14px/1 "Oswald",sans-serif;text-transform:uppercase}
+    .kp b{color:var(--gold)}.kp.lider{border-color:var(--gold);background:var(--gold-soft)}
+    .slide.active .mv-col{animation:rise .45s ease .12s both}
+    .slide.active .mv.sube{animation:fromBelow .55s cubic-bezier(.2,.9,.25,1.2) both;animation-delay:calc(var(--i) * 190ms + 350ms)}
+    .slide.active .mv.baja{animation:fromAbove .55s cubic-bezier(.2,.9,.25,1.2) both;animation-delay:calc(var(--i) * 190ms + 1500ms)}
+    .slide.active .mv .line u{animation:draw .45s ease both}
+    .slide.active .mv .roll{animation:roll .6s cubic-bezier(.6,0,.2,1.25) both}
+    .slide.active .mv.sube .line u,.slide.active .mv.sube .roll{animation-delay:calc(var(--i) * 190ms + 800ms)}
+    .slide.active .mv.baja .line u,.slide.active .mv.baja .roll{animation-delay:calc(var(--i) * 190ms + 1950ms)}
+    .slide.active .mv.sube .mv-d i{animation:nudgeUp 1.3s ease-in-out infinite}
+    .slide.active .mv.baja .mv-d i{animation:nudgeDown 1.3s ease-in-out infinite}
+    .slide.active .keep{animation:rise .5s ease 3.1s both}
+    .slide.active .kp{animation:pop .4s ease both;animation-delay:calc(var(--i) * 80ms + 3300ms)}
+
+    /* 5 · Puntos sumados */
+    .pt-grid{flex:1;min-height:0;display:grid;grid-template-columns:1.1fr 1fr 1.1fr;grid-template-rows:minmax(0,1fr);gap:16px}
+    .pt-col{--c:var(--green);--bg:rgba(95,210,139,.09);display:flex;flex-direction:column;min-height:0;border:1px solid var(--line);border-top:5px solid var(--c);border-radius:14px;background:linear-gradient(180deg,var(--panel-2),var(--panel));padding:7px 12px 8px}
+    .pt-col.draw{--c:var(--amber);--bg:rgba(233,196,106,.09)}
+    .pt-col.lose{--c:var(--rose);--bg:rgba(255,133,133,.08)}
+    .pt-h{display:flex;align-items:center;gap:12px;padding-bottom:7px}
+    .pt-h>b{font:700 42px/1 "Oswald",sans-serif;color:var(--c);min-width:52px}
+    .pt-h span{font:700 22px/1.1 "Oswald",sans-serif;letter-spacing:.08em;text-transform:uppercase}
+    .pt-h small{display:block;font-size:13px;letter-spacing:.16em;color:var(--dimmer)}
+    .pt-h em{margin-left:auto;font:600 11px/1.35 "Oswald",sans-serif;font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--dimmer);text-align:right}
+    .pt-list{flex:1;min-height:0;display:grid;grid-template-rows:repeat(8,minmax(0,1fr));gap:4px}
+    .pt-col.draw .pt-list{flex:none;grid-template-rows:none;grid-auto-rows:48px}
+    .pt{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:0;border-radius:8px;background:var(--bg);padding:0 10px}
+    .pt-t>span{display:block;font:700 19px/1.1 "Oswald",sans-serif;text-transform:uppercase}
+    .pt-t small{display:block;font:500 12.5px/1.2 "Inter",sans-serif;color:var(--dim);white-space:nowrap}
+    .pt-v{display:flex;align-items:baseline;gap:6px;font:700 20px/1 "Oswald",sans-serif}
+    .pt-v .was,.pt-v .ar{color:var(--dimmer)}
+    .pt-v .cnt{display:inline-block;min-width:34px;text-align:right;font-size:31px;color:var(--c)}
+    .pt-v .still{color:var(--dim)}
+    .total{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;margin-top:12px;border:2px solid var(--gold);border-radius:12px;background:linear-gradient(110deg,transparent 35%,rgba(230,181,74,.24) 50%,transparent 65%) 140% 0/250% 100% no-repeat,var(--gold-soft)}
+    .total .cnt{font:700 104px/1.05 "Oswald",sans-serif;color:var(--gold)}
+    .total span{font:700 22px/1.25 "Oswald",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+    .total small{font:600 17px/1 "Oswald",sans-serif;letter-spacing:.14em;color:var(--dimmer);margin-top:10px}
+    .slide.active .pt-col{animation:rise .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--k) * 900ms + 150ms)}
+    .slide.active .pt{animation:slideL .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--k) * 900ms + var(--i) * 100ms + 350ms)}
+    .slide.active .pt .cnt{animation:count .9s ease-out both;animation-delay:calc(var(--k) * 900ms + var(--i) * 100ms + 700ms)}
+    .slide.active .total{animation:pop .55s ease 2.8s both,shine 1.4s ease 4.1s both}
+    .slide.active .total .cnt{animation:count 1.3s ease-out 2.9s both}
+
+    /* 6 · ¿Le atinamos? */
+    .vr-list{flex:1;min-height:0;display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:11px}
+    .vr{--c:var(--green);display:grid;grid-template-columns:186px 1fr 220px 1fr 232px;align-items:center;gap:14px;min-height:0;border:1px solid var(--line);border-left:7px solid var(--c);border-radius:14px;background:linear-gradient(180deg,var(--panel-2),var(--panel));padding:0 16px}
+    .vr.no{--c:var(--rose)}
+    .say{border-right:1px solid var(--line);padding-right:10px}
+    .say small{display:block;font:600 13px/1 "Oswald",sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--dimmer);margin-bottom:7px}
+    .say b{display:block;font:700 25px/1.15 "Oswald",sans-serif;text-transform:uppercase;color:var(--amber)}
+    .tm span{display:block;font:700 31px/1.1 "Oswald",sans-serif;text-transform:uppercase}
+    .tm small{display:block;font:500 14px/1.3 "Inter",sans-serif;color:var(--dim);margin-top:3px}
+    .tm.l{text-align:right}.tm.won span{color:var(--gold)}.tm.lost{opacity:.45}
+    .mk{display:flex;align-items:center;justify-content:center;gap:10px;perspective:500px;font:700 68px/1 "Oswald",sans-serif}
+    .mk b{min-width:68px;padding:8px 0;border-radius:10px;background:rgba(0,0,0,.45);border:1px solid var(--line);color:var(--gold);text-align:center}
+    .mk i{font-style:normal;font-size:38px;color:var(--dimmer)}.mk .ast{font-size:40px;margin-left:-6px;align-self:flex-start}
+    .stamp{justify-self:center;width:100%;text-align:center;border:3px solid var(--c);border-radius:12px;padding:10px 6px;transform:rotate(-4deg);background:rgba(0,0,0,.25)}
+    .stamp b{display:block;font:700 28px/1.1 "Oswald",sans-serif;text-transform:uppercase;color:var(--c);white-space:nowrap}
+    .stamp small{display:block;font:600 15px/1.3 "Oswald",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--cream);margin-top:3px}
+    .tally{display:flex;align-items:center;gap:18px;margin-top:11px}
+    .marks{display:flex;gap:8px}.marks i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:700 21px/1 "Oswald",sans-serif;font-style:normal;background:var(--green);color:var(--ink)}.marks i.no{background:var(--rose)}
+    .tally-t{font:600 23px/1 "Oswald",sans-serif;letter-spacing:.08em;text-transform:uppercase}.tally-t b{color:var(--gold);font-size:32px}
+    .tally-n{margin-left:auto;font:600 12px/1.3 "Oswald",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--dimmer)}
+    .slide.active .vr{animation:slideL .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--k) * 1300ms + 200ms)}
+    .slide.active .mk b{animation:flip .55s cubic-bezier(.2,.8,.2,1.3) both;animation-delay:calc(var(--k) * 1300ms + 750ms)}
+    .slide.active .mk b:nth-of-type(2){animation-delay:calc(var(--k) * 1300ms + 950ms)}
+    .slide.active .tm.lost{animation:dimOut .5s ease both;animation-delay:calc(var(--k) * 1300ms + 1250ms)}
+    .slide.active .tm.won span{animation:winGlow .8s ease-in-out 4 alternate both;animation-delay:calc(var(--k) * 1300ms + 1250ms)}
+    .slide.active .stamp{animation:slam .5s cubic-bezier(.3,.7,.3,1) both;animation-delay:calc(var(--k) * 1300ms + 1350ms)}
+    .slide.active .marks i{animation:pop .4s ease both;animation-delay:calc(var(--k) * 180ms + 4300ms)}
+    .slide.active .tally-t{animation:rise .5s ease 4.8s both}
+  </style>
+</head>
+<body>
+  <main class="stage" id="stage">
+    <header class="topbar">
+      <div class="brand"><div class="logo-box crea-logo"><img data-logo="crea" alt="CREA Contenidos"></div><div><div class="kicker">Programa 82</div><div class="title">Comparativa J-13 vs J-14</div><div class="sub">Lugares · Puntos · Diferencia de goles · Movimientos</div></div></div>
+      <div class="top-right"><div class="counter" id="counter">1 / 6</div><div class="logo-box tt-logo"><img data-logo="tercer" alt="Tercer Tiempo"></div></div>
+    </header>
+
+    <section class="slide active" data-slide="0">
+      <div class="cover">
+        <div class="cover-inner"><div class="cover-kicker">Tercer Tiempo · Programa 82</div><h1>TABLA COMPARATIVA<br><span>J-13 VS J-14</span></h1></div>
+        <div class="rule"></div><p class="cover-copy">Cómo se movió la Primera Fuerza Especial: lugares, puntos y diferencia de goles antes y después de la Jornada 14.</p>
+        <div class="cover-grid stagger"><div class="cover-item"><b>01</b>Comparativa del 1.º al 9.º</div><div class="cover-item"><b>02</b>Comparativa del 10.º al 18.º</div><div class="cover-item"><b>03</b>Quién subió y quién bajó</div><div class="cover-item"><b>04</b>Puntos sumados y análisis del viernes</div></div>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="comparativa-1">
+      <div class="eyebrow">Primera Fuerza Especial · Comparativa</div><h2 class="slide-title">J-13 VS J-14 · DEL 1.º AL 9.º</h2><p class="slide-sub">Ordenados según la tabla tras la Jornada 14.</p>
+      <div class="table-wrap"><table class="standings cmp"><thead><tr><th class="team">Equipo</th><th>Pos. J-13</th><th>Pos. J-14</th><th>Pts J-13</th><th>Pts J-14</th><th>Dif. J-13</th><th>Dif. J-14</th><th>Mov.</th></tr></thead><tbody>
+        <tr><td class="team">Sor Juana<span class="ast">*</span></td><td>1</td><td>1</td><td>29</td><td class="pts">32</td><td>+23</td><td>+28</td><td class="same">=</td></tr>
+        <tr><td class="team">Red Bull&#39;s</td><td>4</td><td>2</td><td>23</td><td class="pts">26</td><td>+13</td><td>+14</td><td class="up">▲ 2</td></tr>
+        <tr><td class="team">Galaxi</td><td>2</td><td>3</td><td>26</td><td class="pts">26</td><td>+17</td><td>+13</td><td class="down">▼ 1</td></tr>
+        <tr><td class="team">Real Victoria</td><td>3</td><td>4</td><td>25</td><td class="pts">25</td><td>+14</td><td>+13</td><td class="down">▼ 1</td></tr>
+        <tr><td class="team">Arsenal</td><td>5</td><td>5</td><td>22</td><td class="pts">25</td><td>+5</td><td>+6</td><td class="same">=</td></tr>
+        <tr><td class="team">Juárez F.C.</td><td>6</td><td>6</td><td>22</td><td class="pts">25</td><td>+4</td><td>+5</td><td class="same">=</td></tr>
+        <tr><td class="team">Molinos</td><td>9</td><td>7</td><td>20</td><td class="pts">23</td><td>−1</td><td>0</td><td class="up">▲ 2</td></tr>
+        <tr><td class="team">Halcones</td><td>7</td><td>8</td><td>21</td><td class="pts">21</td><td>+5</td><td>+4</td><td class="down">▼ 1</td></tr>
+        <tr><td class="team">Sabinal</td><td>11</td><td>9</td><td>18</td><td class="pts">21</td><td>+1</td><td>+3</td><td class="up">▲ 2</td></tr>
+      </tbody></table></div>
+      <div class="source-note">Mov. = cambio de posición de la J-13 a la J-14 · * Equipos con marcador señalado con asterisco</div>
+    </section>
+
+    <section class="slide" data-slide="comparativa-2">
+      <div class="eyebrow">Primera Fuerza Especial · Comparativa</div><h2 class="slide-title">J-13 VS J-14 · DEL 10.º AL 18.º</h2><p class="slide-sub">Ordenados según la tabla tras la Jornada 14.</p>
+      <div class="table-wrap"><table class="standings cmp"><thead><tr><th class="team">Equipo</th><th>Pos. J-13</th><th>Pos. J-14</th><th>Pts J-13</th><th>Pts J-14</th><th>Dif. J-13</th><th>Dif. J-14</th><th>Mov.</th></tr></thead><tbody>
+        <tr><td class="team">Dep. Guerrero</td><td>8</td><td>10</td><td>20</td><td class="pts">20</td><td>+11</td><td>+10</td><td class="down">▼ 2</td></tr>
+        <tr><td class="team">Liverpool</td><td>10</td><td>11</td><td>19</td><td class="pts">20</td><td>+2</td><td>+2</td><td class="down">▼ 1</td></tr>
+        <tr><td class="team">Micheleros</td><td>12</td><td>12</td><td>17</td><td class="pts">18</td><td>−4</td><td>−4</td><td class="same">=</td></tr>
+        <tr><td class="team">Pinochos<span class="ast">*</span></td><td>14</td><td>13</td><td>8</td><td class="pts">11</td><td>−19</td><td>−14</td><td class="up">▲ 1</td></tr>
+        <tr><td class="team">Ranger&#39;s</td><td>15</td><td>14</td><td>7</td><td class="pts">10</td><td>−5</td><td>−1</td><td class="up">▲ 1</td></tr>
+        <tr><td class="team">Aferrados<span class="ast">*</span></td><td>13</td><td>15</td><td>10</td><td class="pts">10</td><td>−4</td><td>−9</td><td class="down">▼ 2</td></tr>
+        <tr><td class="team">Tiburones</td><td>16</td><td>16</td><td>7</td><td class="pts">7</td><td>−13</td><td>−15</td><td class="same">=</td></tr>
+        <tr><td class="team">Manchester<span class="ast">*</span></td><td>17</td><td>17</td><td>6</td><td class="pts">6</td><td>−23</td><td>−28</td><td class="same">=</td></tr>
+        <tr><td class="team">Bad&#39;s</td><td>18</td><td>18</td><td>3</td><td class="pts">3</td><td>−31</td><td>−32</td><td class="same">=</td></tr>
+      </tbody></table></div>
+      <div class="source-note">Mov. = cambio de posición de la J-13 a la J-14 · * Equipos con marcador señalado con asterisco</div>
+    </section>
+
+    <section class="slide" data-slide="movimientos">
+      <div class="eyebrow">Primera Fuerza Especial · Jornada 14</div><h2 class="slide-title">¿QUIÉN SUBIÓ Y QUIÉN BAJÓ?</h2><p class="slide-sub">Lugar tras la J-13 → lugar tras la J-14, con el resultado de cada equipo.</p>
+      <div class="mv-grid">
+        <div class="mv-col sube">
+          <div class="mv-h"><span>Suben</span><b>5</b><small>equipos</small></div>
+          <div class="mv-list">
+            <div class="mv sube" style="--i:0">
+              <div class="mv-d"><i>▲</i><b>2</b></div>
+              <div class="mv-t"><span>Red Bull&#39;s</span><small>Ganó 1–0 a Bad&#39;s</small></div>
+              <div class="mv-p"><span class="from">4.º</span><span class="line"><u></u></span><span class="to"><span class="roll"><em aria-hidden="true">4.º</em><em>2.º</em></span></span></div>
+            </div>
+            <div class="mv sube" style="--i:1">
+              <div class="mv-d"><i>▲</i><b>2</b></div>
+              <div class="mv-t"><span>Molinos</span><small>Ganó 2–1 a Real Victoria</small></div>
+              <div class="mv-p"><span class="from">9.º</span><span class="line"><u></u></span><span class="to"><span class="roll"><em aria-hidden="true">9.º</em><em>7.º</em></span></span></div>
+            </div>
+            <div class="mv sube" style="--i:2">
+              <div class="mv-d"><i>▲</i><b>2</b></div>
+              <div class="mv-t"><span>Sabinal</span><small>Ganó 4–2 a Tiburones</small></div>
+              <div class="mv-p"><span class="from">11.º</span><span class="line"><u></u></span><span class="to"><span class="roll"><em aria-hidden="true">11.º</em><em>9.º</em></span></span></div>
+            </div>
+            <div class="mv sube" style="--i:3">
+              <div class="mv-d"><i>▲</i><b>1</b></div>
+              <div class="mv-t"><span>Pinochos</span><small>Ganó 5–0<span class="ast">*</span> a Aferrados</small></div>
+              <div class="mv-p"><span class="from">14.º</span><span class="line"><u></u></span><span class="to"><span class="roll"><em aria-hidden="true">14.º</em><em>13.º</em></span></span></div>
+            </div>
+            <div class="mv sube" style="--i:4">
+              <div class="mv-d"><i>▲</i><b>1</b></div>
+              <div class="mv-t"><span>Ranger&#39;s</span><small>Ganó 6–2 a Galaxi</small></div>
+              <div class="mv-p"><span class="from">15.º</span><span class="line"><u></u></span><span class="to"><span class="roll"><em aria-hidden="true">15.º</em><em>14.º</em></span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="mv-col baja">
+          <div class="mv-h"><span>Bajan</span><b>6</b><small>equipos</small></div>
+          <div class="mv-list">
+            <div class="mv baja" style="--i:0">
+              <div class="mv-d"><i>▼</i><b>2</b></div>
+              <div class="mv-t"><span>Dep. Guerrero</span><small>Perdió 0–1 con Juárez F.C.</small></div>
+              <div class="mv-p"><span class="from">8.º</span><span class="line"><u></u></span><span class="to"><span class="roll"><em aria-hidden="true">8.º</em><em>10.º</em></span></span></div>
+            </div>
+            <div class="mv baja" style="--i:1">
+              <div class="mv-d"><i>▼</i><b>2</b></div>
+              <div class="mv-t"><span>Aferrados</span><small>Perdió 0–5<span class="ast">*</span> con Pinochos</small></div>
+              <div class="mv-p"><span class="from">13.º</span><span class="line"><u></u></span><span class="to"><span class="roll"><em aria-hidden="true">13.º</em><em>15.º</em></span></span></div>
+            </div>
+            <div class="mv baja" style="--i:2">
+              <div class="mv-d"><i>▼</i><b>1</b></div>
+              <div class="mv-t"><span>Galaxi</span><small>Perdió 2–6 con Ranger&#39;s</small></div>
+              <div class="mv-p"><span class="from">2.º</span><span class="line"><u></u></span><span class="to"><span class="roll"><em aria-hidden="true">2.º</em><em>3.º</em></span></span></div>
+            </div>
+            <div class="mv baja" style="--i:3">
+              <div class="mv-d"><i>▼</i><b>1</b></div>
+              <div class="mv-t"><span>Real Victoria</span><small>Perdió 1–2 con Molinos</small></div>
+              <div class="mv-p"><span class="from">3.º</span><span class="line"><u></u></span><span class="to"><span class="roll"><em aria-hidden="true">3.º</em><em>4.º</em></span></span></div>
+            </div>
+            <div class="mv baja" style="--i:4">
+              <div class="mv-d"><i>▼</i><b>1</b></div>
+              <div class="mv-t"><span>Halcones</span><small>Perdió 0–1 con Arsenal</small></div>
+              <div class="mv-p"><span class="from">7.º</span><span class="line"><u></u></span><span class="to"><span class="roll"><em aria-hidden="true">7.º</em><em>8.º</em></span></span></div>
+            </div>
+            <div class="mv baja" style="--i:5">
+              <div class="mv-d"><i>▼</i><b>1</b></div>
+              <div class="mv-t"><span>Liverpool</span><small>Empató 2–2 con Micheleros</small></div>
+              <div class="mv-p"><span class="from">10.º</span><span class="line"><u></u></span><span class="to"><span class="roll"><em aria-hidden="true">10.º</em><em>11.º</em></span></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="keep"><div class="keep-h">Siguen igual <b>7</b></div><div class="keep-l"><span class="kp lider" style="--i:0"><b>1.º</b>Sor Juana</span><span class="kp" style="--i:1"><b>5.º</b>Arsenal</span><span class="kp" style="--i:2"><b>6.º</b>Juárez F.C.</span><span class="kp" style="--i:3"><b>12.º</b>Micheleros</span><span class="kp" style="--i:4"><b>16.º</b>Tiburones</span><span class="kp" style="--i:5"><b>17.º</b>Manchester</span><span class="kp" style="--i:6"><b>18.º</b>Bad&#39;s</span></div></div>
+    </section>
+
+    <section class="slide" data-slide="puntos">
+      <div class="eyebrow">Primera Fuerza Especial · Jornada 14</div><h2 class="slide-title">PUNTOS SUMADOS EN LA J-14</h2><p class="slide-sub">Quién sumó en la jornada y con cuántos puntos queda cada equipo.</p>
+      <div class="pt-grid">
+        <div class="pt-col win" style="--k:0">
+          <div class="pt-h"><b>+3</b><span>Ganaron<small>8 equipos</small></span><em>Puntos<br>antes → ahora</em></div>
+          <div class="pt-list">
+            <div class="pt" style="--i:0"><div class="pt-t"><span>Sor Juana</span><small>Ganó 5–0<span class="ast">*</span> a Manchester</small></div><div class="pt-v" aria-label="32 puntos"><span class="was">29</span><span class="ar">→</span><span class="cnt" style="--from:29;--to:32"></span></div></div>
+            <div class="pt" style="--i:1"><div class="pt-t"><span>Red Bull&#39;s</span><small>Ganó 1–0 a Bad&#39;s</small></div><div class="pt-v" aria-label="26 puntos"><span class="was">23</span><span class="ar">→</span><span class="cnt" style="--from:23;--to:26"></span></div></div>
+            <div class="pt" style="--i:2"><div class="pt-t"><span>Arsenal</span><small>Ganó 1–0 a Halcones</small></div><div class="pt-v" aria-label="25 puntos"><span class="was">22</span><span class="ar">→</span><span class="cnt" style="--from:22;--to:25"></span></div></div>
+            <div class="pt" style="--i:3"><div class="pt-t"><span>Juárez F.C.</span><small>Ganó 1–0 a Dep. Guerrero</small></div><div class="pt-v" aria-label="25 puntos"><span class="was">22</span><span class="ar">→</span><span class="cnt" style="--from:22;--to:25"></span></div></div>
+            <div class="pt" style="--i:4"><div class="pt-t"><span>Molinos</span><small>Ganó 2–1 a Real Victoria</small></div><div class="pt-v" aria-label="23 puntos"><span class="was">20</span><span class="ar">→</span><span class="cnt" style="--from:20;--to:23"></span></div></div>
+            <div class="pt" style="--i:5"><div class="pt-t"><span>Sabinal</span><small>Ganó 4–2 a Tiburones</small></div><div class="pt-v" aria-label="21 puntos"><span class="was">18</span><span class="ar">→</span><span class="cnt" style="--from:18;--to:21"></span></div></div>
+            <div class="pt" style="--i:6"><div class="pt-t"><span>Pinochos</span><small>Ganó 5–0<span class="ast">*</span> a Aferrados</small></div><div class="pt-v" aria-label="11 puntos"><span class="was">8</span><span class="ar">→</span><span class="cnt" style="--from:8;--to:11"></span></div></div>
+            <div class="pt" style="--i:7"><div class="pt-t"><span>Ranger&#39;s</span><small>Ganó 6–2 a Galaxi</small></div><div class="pt-v" aria-label="10 puntos"><span class="was">7</span><span class="ar">→</span><span class="cnt" style="--from:7;--to:10"></span></div></div>
+          </div>
+        </div>
+        <div class="pt-col draw" style="--k:1">
+          <div class="pt-h"><b>+1</b><span>Empataron<small>2 equipos</small></span><em>Puntos<br>antes → ahora</em></div>
+          <div class="pt-list">
+            <div class="pt" style="--i:0"><div class="pt-t"><span>Liverpool</span><small>Empató 2–2 con Micheleros</small></div><div class="pt-v" aria-label="20 puntos"><span class="was">19</span><span class="ar">→</span><span class="cnt" style="--from:19;--to:20"></span></div></div>
+            <div class="pt" style="--i:1"><div class="pt-t"><span>Micheleros</span><small>Empató 2–2 con Liverpool</small></div><div class="pt-v" aria-label="18 puntos"><span class="was">17</span><span class="ar">→</span><span class="cnt" style="--from:17;--to:18"></span></div></div>
+          </div>
+          <div class="total"><div class="cnt" style="--from:0;--to:26"></div><span>puntos repartidos<br>en nueve partidos</span><small>8 × 3 + 2 × 1</small></div>
+        </div>
+        <div class="pt-col lose" style="--k:2">
+          <div class="pt-h"><b>+0</b><span>Perdieron<small>8 equipos</small></span><em>Se quedan<br>con</em></div>
+          <div class="pt-list">
+            <div class="pt" style="--i:0"><div class="pt-t"><span>Galaxi</span><small>Perdió 2–6 con Ranger&#39;s</small></div><div class="pt-v" aria-label="26 puntos"><span class="cnt still" style="--from:26;--to:26"></span></div></div>
+            <div class="pt" style="--i:1"><div class="pt-t"><span>Real Victoria</span><small>Perdió 1–2 con Molinos</small></div><div class="pt-v" aria-label="25 puntos"><span class="cnt still" style="--from:25;--to:25"></span></div></div>
+            <div class="pt" style="--i:2"><div class="pt-t"><span>Halcones</span><small>Perdió 0–1 con Arsenal</small></div><div class="pt-v" aria-label="21 puntos"><span class="cnt still" style="--from:21;--to:21"></span></div></div>
+            <div class="pt" style="--i:3"><div class="pt-t"><span>Dep. Guerrero</span><small>Perdió 0–1 con Juárez F.C.</small></div><div class="pt-v" aria-label="20 puntos"><span class="cnt still" style="--from:20;--to:20"></span></div></div>
+            <div class="pt" style="--i:4"><div class="pt-t"><span>Aferrados</span><small>Perdió 0–5<span class="ast">*</span> con Pinochos</small></div><div class="pt-v" aria-label="10 puntos"><span class="cnt still" style="--from:10;--to:10"></span></div></div>
+            <div class="pt" style="--i:5"><div class="pt-t"><span>Tiburones</span><small>Perdió 2–4 con Sabinal</small></div><div class="pt-v" aria-label="7 puntos"><span class="cnt still" style="--from:7;--to:7"></span></div></div>
+            <div class="pt" style="--i:6"><div class="pt-t"><span>Manchester</span><small>Perdió 0–5<span class="ast">*</span> con Sor Juana</small></div><div class="pt-v" aria-label="6 puntos"><span class="cnt still" style="--from:6;--to:6"></span></div></div>
+            <div class="pt" style="--i:7"><div class="pt-t"><span>Bad&#39;s</span><small>Perdió 0–1 con Red Bull&#39;s</small></div><div class="pt-v" aria-label="3 puntos"><span class="cnt still" style="--from:3;--to:3"></span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="viernes">
+      <div class="eyebrow">Análisis J-14 · Lo que dijimos el viernes</div><h2 class="slide-title">¿LE ATINAMOS?</h2><p class="slide-sub">La lectura de los números en el Programa 81 contra lo que pasó en la cancha.</p>
+      <div class="vr-list">
+        <div class="vr ok" style="--k:0">
+          <div class="say"><small>Dijimos</small><b>Duelo parejo</b></div>
+          <div class="tm l lost"><span>Dep. Guerrero</span><small>5 pts en sus últimos 5</small></div>
+          <div class="mk"><b>0</b><i>–</i><b>1</b></div>
+          <div class="tm r won"><span>Juárez F.C.</span><small>9 pts en sus últimos 5</small></div>
+          <div class="stamp"><b>✓ Se cumplió</b><small>Ganó por un gol</small></div>
+        </div>
+        <div class="vr ok" style="--k:1">
+          <div class="say"><small>Dijimos</small><b>Duelo parejo</b></div>
+          <div class="tm l won"><span>Arsenal</span><small>12 pts en sus últimos 5</small></div>
+          <div class="mk"><b>1</b><i>–</i><b>0</b></div>
+          <div class="tm r lost"><span>Halcones</span><small>8 pts en sus últimos 5</small></div>
+          <div class="stamp"><b>✓ Se cumplió</b><small>Ganó por un gol</small></div>
+        </div>
+        <div class="vr no" style="--k:2">
+          <div class="say"><small>Dijimos</small><b>Ventaja Aferrados</b></div>
+          <div class="tm l won"><span>Pinochos</span><small>4 pts en sus últimos 5</small></div>
+          <div class="mk"><b>5</b><i>–</i><b>0</b><span class="ast">*</span></div>
+          <div class="tm r lost"><span>Aferrados</span><small>4 pts en sus últimos 5</small></div>
+          <div class="stamp"><b>✗ Al revés</b><small>Ganó Pinochos</small></div>
+        </div>
+      </div>
+      <div class="tally"><div class="marks"><i class="ok" style="--k:0">✓</i><i class="ok" style="--k:1">✓</i><i class="no" style="--k:2">✗</i></div><div class="tally-t"><b>2 de 3</b> lecturas se cumplieron</div><div class="tally-n">* Marcador señalado con asterisco en el reporte</div></div>
+    </section>
+
+    <nav class="nav"><div class="keys">Navegación: <b>←</b> <b>→</b> · <b>Espacio</b> · <b>F</b> pantalla completa</div><div class="dots" id="dots"></div></nav>
+  </main>
+  <div class="mobile-nav"><button id="prevBtn" type="button">‹ Anterior</button><button id="nextBtn" type="button">Siguiente ›</button></div>
+  <script>
+    // Índice de entrada para escalonar las animaciones de filas, tarjetas y barras
+    document.querySelectorAll('tbody tr, .stagger > *').forEach((el) => {
+      el.style.setProperty('--i', [...el.parentElement.children].indexOf(el))
+    })
+  </script>
+  <script src="../52/logos.js"></script>
+  <script src="../52/deck.js"></script>
+</body>
+</html>

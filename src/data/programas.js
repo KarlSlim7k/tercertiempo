@@ -352,6 +352,16 @@ export const PROGRAMAS = [
       analisis: 'programas/81/analisis.html',
     },
   },
+  {
+    numero: 82,
+    titulo: 'Programa 82',
+    liga: 'Primera Fuerza Especial J-14 · Galaxi 2–6 Ranger\'s · Comparativa J-13 vs J-14 · Gran final de béisbol en Las Vigas · La Carrilla de Don Elmer',
+    decks: {
+      horarios: null,
+      resultados: 'programas/82/resultados.html',
+      analisis: 'programas/82/analisis.html',
+    },
+  },
 ]
 
 export function ultimoPrograma() {
