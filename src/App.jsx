@@ -7,6 +7,7 @@ import Resultados from './pages/Resultados.jsx'
 import Presentaciones from './pages/Presentaciones.jsx'
 import Pronosticos from './pages/Pronosticos.jsx'
 import PronosticosEnVivo from './pages/PronosticosEnVivo.jsx'
+import Vivo from './pages/Vivo.jsx'
 import PrimeraFuerzaEspecial from './pages/ligas/PrimeraFuerzaEspecial.jsx'
 import PrimeraA from './pages/ligas/PrimeraA.jsx'
 
@@ -15,7 +16,7 @@ const RUTA_PANTALLA = '/pronosticos/envivo'
 
 export default function App() {
   const { pathname } = useLocation()
-  const pantallaCompleta = pathname === RUTA_PANTALLA
+  const pantallaCompleta = pathname === RUTA_PANTALLA || pathname.startsWith('/vivo/')
 
   return (
     <div className="min-h-screen">
@@ -30,6 +31,7 @@ export default function App() {
         <Route path="/pronosticos" element={<Pronosticos />} />
         <Route path={RUTA_PANTALLA} element={<PronosticosEnVivo />} />
         <Route path="/presentaciones" element={<Presentaciones />} />
+        <Route path="/vivo/:tipo" element={<Vivo />} />
       </Routes>
 
       {!pantallaCompleta && <SiteFooter />}

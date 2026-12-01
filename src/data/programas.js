@@ -367,3 +367,8 @@ export const PROGRAMAS = [
 export function ultimoPrograma() {
   return PROGRAMAS.reduce((a, b) => (b.numero > a.numero ? b : a))
 }
+
+// Último programa que sí tiene ese material (horarios, resultados o analisis).
+export function ultimoProgramaCon(tipo) {
+  return PROGRAMAS.filter((p) => p.decks[tipo]).sort((a, b) => b.numero - a.numero)[0]
+}
