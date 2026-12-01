@@ -31,7 +31,7 @@ export default function App() {
         <Route path="/pronosticos" element={<Pronosticos />} />
         <Route path={RUTA_PANTALLA} element={<PronosticosEnVivo />} />
         <Route path="/presentaciones" element={<Presentaciones />} />
-        <Route path="/vivo/:tipo" element={<Vivo />} />
+        <Route path="/vivo/:tipo/:accion?" element={<Vivo />} />
       </Routes>
 
       {!pantallaCompleta && <SiteFooter />}

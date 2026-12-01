@@ -55,25 +55,7 @@ addEventListener('resize', fit)
 fit()
 show(0)
 
-// Modo vMix (?vivo): sin barra de navegación y con las funciones BrowserBack / BrowserForward
-// de vMix como anterior / siguiente. La página se queda en la entrada central (0) de un historial
-// de tres: al llegar a -1 o 1 cambia de diapositiva y regresa al centro.
+// Modo vMix (?vivo): sin barra de navegación. El avance lo manda la página /#/vivo (Vivo.jsx).
 if (new URLSearchParams(location.search).has('vivo')) {
   document.querySelector('.nav').style.display = 'none'
-
-  const armar = () => {
-    history.replaceState(-1, '')
-    history.pushState(0, '')
-    history.pushState(1, '')
-    history.back()
-  }
-
-  addEventListener('popstate', (event) => {
-    if (event.state === 1) { show(current + 1); history.back() }
-    if (event.state === -1) { show(current - 1); history.forward() }
-  })
-
-  armar()
-  // Chromium puede saltarse entradas creadas sin interacción: se rearma con el primer clic.
-  addEventListener('pointerdown', armar, { once: true })
 }
