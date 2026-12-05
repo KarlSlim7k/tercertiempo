@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Programa 83 de Tercer Tiempo: Don Javier Ríos, juego 3 de la gran final de béisbol de Las Vigas, play off de la Liga Peroteña y rol de la Jornada 15 de la Primera Fuerza Especial.">
+  <title>Programa 83 · Horarios · Tercer Tiempo</title>
+  <link rel="icon" href="../../favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../52/deck.css">
+  <style>
+    :root{--sky:#7cc4ff}
+    .slide{padding:16px 44px 54px}
+    .eyebrow{font-size:16px;margin-bottom:6px}
+    .slide-title{font-size:46px;margin-bottom:4px}
+    .slide-sub{font-size:20px;line-height:1.25;margin-bottom:10px}
+    .grp{font:600 19px/1 "Oswald",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:16px 0 8px}
+    .star{color:var(--rose);font-size:18px;margin-left:6px}
+    @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+    @keyframes grow{from{width:0}to{width:var(--w)}}
+    @keyframes growY{from{height:0}to{height:var(--h)}}
+    @keyframes glow{from{background:rgba(230,181,74,.04)}to{background:rgba(230,181,74,.2)}}
+    @keyframes pop{0%{opacity:0;transform:scale(.6)}70%{transform:scale(1.06)}100%{opacity:1;transform:scale(1)}}
+    .slide.active .eyebrow,.slide.active .slide-title,.slide.active .slide-sub{animation:rise .5s ease both}
+    .slide.active .slide-sub{animation-delay:.08s}
+    .slide.active tbody tr{animation:rise .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 90ms + 180ms)}
+    .slide.active tbody tr.hot td{animation:glow 1.4s ease-in-out 1s infinite alternate}
+    .slide.active .stagger > *{animation:rise .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 100ms + 200ms)}
+    .slide.active .cover-kicker,.slide.active .cover h1,.slide.active .cover-copy,.slide.active .rule{animation:rise .6s ease both}
+    .slide.active .cover h1{animation-delay:.15s}
+    .slide.active .cover-copy{animation-delay:.35s}
+    .slide.active .cover-item{animation:rise .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 120ms + 300ms)}
+    .cover h1{font-size:76px}
+    .cover-copy{font-size:24px}
+    .cover-item{font-size:21px}
+    /* Tarjeta base */
+    .card{border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,var(--panel-2),var(--panel));padding:10px 20px;box-shadow:0 5px 28px rgba(0,0,0,.22)}
+    .card h3{font:600 16px/1 "Oswald",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;display:flex;justify-content:space-between;gap:12px}
+    .card h3 span{color:var(--dimmer);letter-spacing:.1em}
+
+    /* Duelo: dos paneles con la forma reciente */
+    .duel{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .fp{border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,var(--panel-2),var(--panel));padding:10px 14px 12px;box-shadow:0 5px 28px rgba(0,0,0,.22)}
+    .fp.l{border-top:5px solid var(--gold)}
+    .fp.r{border-top:5px solid var(--sky)}
+    .fh{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+    .fh .role{display:block;font:700 14px/1 "Oswald",sans-serif;letter-spacing:.3em;text-transform:uppercase}
+    .fp.l .role{color:var(--gold)}.fp.r .role{color:var(--sky)}
+    .fh .nm{display:block;font:700 40px/1.05 "Oswald",sans-serif;text-transform:uppercase;margin-top:2px}
+    .fmeta{text-align:right;font:600 19px/1.1 "Oswald",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+    .fmeta b{font-size:30px;color:var(--cream);margin-right:2px}
+    .fmeta span{display:block;color:var(--gold);font-size:22px}
+    .fl{display:flex;align-items:baseline;gap:14px;margin:8px 0 7px;font:700 17px/1 "Oswald",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+    .fl span{margin-right:auto}
+    .fl em{font-style:normal;font-size:22px;letter-spacing:.06em}
+    .fl .a{color:var(--green)}.fl .b{color:var(--amber)}.fl .c{color:var(--rose)}
+    .fgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+    .fm{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 3px 6px;border-radius:10px;border:1px solid;text-align:center}
+    .fm .fj{font:600 13px/1 "Oswald",sans-serif;letter-spacing:.14em;color:var(--dimmer)}
+    .fm .fr{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 17px/1 "Oswald",sans-serif;color:#0b1220}
+    .fm b{font:700 27px/1 "Oswald",sans-serif;letter-spacing:.02em}
+    .fm .fo{font:600 14px/1.1 "Oswald",sans-serif;letter-spacing:.02em;text-transform:uppercase;color:var(--cream);min-height:31px;display:flex;align-items:center}
+    .fm i{font:600 11px/1 "Oswald",sans-serif;font-style:normal;letter-spacing:.14em;color:var(--dimmer)}
+    .fm.g{border-color:rgba(95,210,139,.5);background:rgba(95,210,139,.1)}.fm.g .fr{background:var(--green)}.fm.g b{color:var(--green)}
+    .fm.e{border-color:rgba(233,196,106,.5);background:rgba(233,196,106,.1)}.fm.e .fr{background:var(--amber)}.fm.e b{color:var(--amber)}
+    .fm.p{border-color:rgba(255,133,133,.5);background:rgba(255,133,133,.1)}.fm.p .fr{background:var(--rose)}.fm.p b{color:var(--rose)}
+
+    /* Abajo: barras + lectura */
+    .lower{flex:1;min-height:0;display:grid;grid-template-columns:1.55fr 1fr;gap:14px;margin-top:12px}
+    .vs-row{display:grid;grid-template-columns:62px 1fr 168px 1fr 62px;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid var(--line-soft)}
+    .vs-row:last-child{border-bottom:0}
+    .vs-lbl{font:600 17px/1.1 "Oswald",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);text-align:center}
+    .vs-val{font:700 29px/1 "Oswald",sans-serif;color:var(--dimmer)}
+    .vs-val.l{text-align:right}.vs-val.r{text-align:left}
+    .vs-val.win{color:var(--cream)}
+    .vs-track{height:22px;border-radius:5px;background:rgba(255,255,255,.06);display:flex}
+    .vs-track.l{justify-content:flex-end}
+    .vs-track i{display:block;height:100%;border-radius:5px;width:var(--w)}
+    .vs-track.l i{background:linear-gradient(270deg,#f0c75a,#b8862a)}
+    .vs-track.r i{background:linear-gradient(90deg,#9fd6ff,#4a8fd0)}
+    .vs-track i.lose{opacity:.4}
+    .read{display:flex;flex-direction:column;justify-content:center;border-left:6px solid var(--amber)}
+    .read.l{border-left-color:var(--gold)}.read.r{border-left-color:var(--sky)}
+    .read h3{margin-bottom:8px}
+    .vd{font:700 31px/1.05 "Oswald",sans-serif;text-transform:uppercase;letter-spacing:.03em;color:var(--amber)}
+    .read.l .vd,.sum.l .vd{color:var(--gold)}.read.r .vd,.sum.r .vd{color:var(--sky)}
+    .read p{font-size:19px;line-height:1.35;color:var(--cream);margin-top:8px}
+    .foot{font:600 13px/1.2 "Oswald",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--dimmer);text-align:right;margin-top:8px}
+
+    /* Resumen */
+    .sums{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-content:center}
+    .sum{border:1px solid var(--line);border-top:6px solid var(--amber);border-radius:16px;background:linear-gradient(180deg,var(--panel-2),var(--panel));padding:22px 20px;text-align:center;box-shadow:0 8px 32px rgba(0,0,0,.25)}
+    .sum.l{border-top-color:var(--gold)}.sum.r{border-top-color:var(--sky)}
+    .sum .sw{font:700 17px/1 "Oswald",sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--dim)}
+    .sum .st{margin:16px 0 14px;font:700 34px/1.12 "Oswald",sans-serif;text-transform:uppercase}
+    .sum .st span{display:block}
+    .sum .st em{display:block;font-style:normal;font-size:18px;letter-spacing:.3em;color:var(--dimmer);margin:2px 0}
+    .sum .vd{font-size:30px;padding:10px 6px;border-radius:10px;background:rgba(255,255,255,.06);min-height:84px;display:flex;align-items:center;justify-content:center}
+    .sum .sf{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+    .sum .sf b{display:block;font:700 46px/1 "Oswald",sans-serif;color:var(--cream)}
+    .sum .sf small{display:block;font:600 13px/1.2 "Oswald",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--dimmer);margin-top:3px}
+    .sum .sf i{display:block;font:600 17px/1.1 "Oswald",sans-serif;font-style:normal;text-transform:uppercase;color:var(--dim);margin-top:5px}
+
+    /* Quiniela */
+    .qn{width:100%;border-collapse:collapse;table-layout:fixed}
+    .qn th{font:600 15px/1 "Oswald",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);padding:8px 4px;border-bottom:2px solid rgba(230,181,74,.48);text-align:center}
+    .qn th.pl{line-height:1.1}
+    .qn th.pl small{display:block;font:700 19px/1 "Oswald",sans-serif;letter-spacing:.06em;color:var(--cream);margin-top:4px}
+    .qn th.pl.first small{color:var(--gold)}
+    .qn td{padding:4px 4px;border-bottom:1px solid var(--line-soft);font:700 24px/1 "Oswald",sans-serif;text-transform:uppercase;text-align:center;letter-spacing:.02em}
+    .qn tr:last-child td{border-bottom:0}
+    .qn .ps{color:var(--dimmer);font-size:19px}
+    .qn .loc{text-align:right}.qn .vis{text-align:left}
+    .qn .pt{color:var(--gold);font-size:21px}
+    .qn .vsx{color:var(--dimmer);font-size:16px}
+    .qn .when{font-size:19px;color:var(--dim);letter-spacing:.04em}
+    .qn .box{display:block;height:28px;margin:0 auto;width:92px;border:2px dashed rgba(230,181,74,.45);border-radius:8px;background:rgba(255,255,255,.03)}
+    .qn tr.hot td{background:rgba(230,181,74,.1)}
+    .qn tr.hot td:first-child{box-shadow:inset 5px 0 0 var(--rose)}
+    .rules{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px}
+    .rule-c{border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,var(--panel-2),var(--panel));padding:10px 20px;text-align:center}
+    .rule-c .big{font:700 48px/1 "Oswald",sans-serif;color:var(--gold)}
+    .rule-c .lbl{font:600 18px/1.2 "Oswald",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--cream);margin-top:6px}
+    .rule-c p{font-size:17px;line-height:1.3;color:var(--dim);margin-top:4px}
+    .podium{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:end;flex:1;min-height:0}
+    .pod{border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,var(--panel-2),var(--panel));padding:14px 20px;text-align:center;display:flex;flex-direction:column;justify-content:center;min-height:var(--mh)}
+    .pod.first{border-color:var(--gold);box-shadow:0 8px 36px rgba(230,181,74,.22)}
+    .pod .rk{font:700 18px/1 "Oswald",sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+    .pod .pn{font:700 38px/1.1 "Oswald",sans-serif;text-transform:uppercase;margin:6px 0}
+    .pod .pp{font:700 78px/1 "Oswald",sans-serif;color:var(--gold)}
+    .pod .pp small{font-size:26px;color:var(--dim);margin-left:6px;letter-spacing:.1em}
+    .pod .pd{font:600 19px/1.3 "Oswald",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-top:8px}
+
+    .slide.active .fm{animation:pop .45s ease both;animation-delay:calc(var(--i,0) * 70ms + 450ms)}
+    .slide.active .vs-row{animation:rise .45s ease both;animation-delay:calc(var(--i,0) * 80ms + 300ms)}
+    .slide.active .vs-track i{animation:grow .9s cubic-bezier(.2,.8,.2,1) .6s both}
+    .slide.active .read{animation:rise .55s ease .7s both}
+    .slide.active .sum{animation:rise .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 140ms + 200ms)}
+    .slide.active .pod .bar{animation:growY 1s cubic-bezier(.2,.8,.2,1) .5s both}
+    .slide.active .pod{animation:rise .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 130ms + 200ms)}
+    .slide.active .rule-c{animation:pop .5s ease both;animation-delay:calc(var(--i,0) * 120ms + 200ms)}
+  
+    .schedule th{font-size:15px;padding:10px 12px}
+    .schedule td{font-size:27px;padding:15px 12px}
+    .schedule .center{font-size:23px}
+    .schedule tr.hot td{background:rgba(230,181,74,.1)}
+    .schedule tr.hot td:first-child{box-shadow:inset 5px 0 0 var(--rose)}
+    .schedule tr.sab .center{color:var(--sky)}
+    .schedule .gana{color:var(--amber);text-align:center}
+    .guest{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:18px;align-content:center}
+    .place{border:1px solid var(--line);border-top:6px solid var(--gold);border-radius:16px;background:linear-gradient(180deg,var(--panel-2),var(--panel));padding:30px 20px;text-align:center}
+    .place b{display:block;font:700 130px/1 "Oswald",sans-serif;color:var(--gold)}
+    .place span{display:block;font:600 26px/1.2 "Oswald",sans-serif;letter-spacing:.2em;text-transform:uppercase;margin-top:8px}
+    .games{flex:1;min-height:0;display:grid;gap:14px;align-content:center}
+    .game{display:grid;grid-template-columns:1fr 230px 1fr;align-items:center;gap:16px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,var(--panel-2),var(--panel));padding:14px 22px;box-shadow:0 8px 32px rgba(0,0,0,.25)}
+    .club{display:flex;align-items:center;gap:18px;font:700 36px/1.08 "Oswald",sans-serif;text-transform:uppercase}
+    .club img{width:150px;height:150px;object-fit:contain;border-radius:14px;flex:none}
+    .club small{display:block;font:600 18px/1.2 "Oswald",sans-serif;letter-spacing:.16em;color:var(--dim);margin-top:4px}
+    .club.r{flex-direction:row-reverse;text-align:right}
+    .when2{text-align:center;font:600 20px/1.35 "Oswald",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+    .when2 b{display:block;font:700 54px/1.1 "Oswald",sans-serif;color:var(--gold)}
+    .big-final .club{flex-direction:column;text-align:center;font-size:44px}
+    .big-final .club img{width:270px;height:270px}
+    .big-final .game{padding:28px 22px}
+    .two{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-content:start}
+    .standings{width:100%;border-collapse:collapse;table-layout:fixed}
+    .standings th{font:600 12px/1 "Oswald",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);padding:9px 10px;border-bottom:2px solid rgba(230,181,74,.48)}
+    .standings td{padding:9px 10px;border-bottom:1px solid var(--line-soft);font:700 17px/1.05 "Oswald",sans-serif;text-transform:uppercase}
+    .standings tr:last-child td{border-bottom:0}
+    .standings .c{text-align:center}
+    .standings .pos{width:12%;text-align:center;color:var(--gold)}
+    .standings .team{width:44%}
+    .standings .num{width:14%;text-align:center}
+    .standings .pts{color:var(--gold);font-size:20px}
+    .standings .lead td{color:var(--gold)}
+
+    /* ===== Programa 83 · movimiento ===== */
+    @property --n{syntax:'<integer>';initial-value:0;inherits:false}
+    @keyframes count{from{--n:0}to{--n:var(--to)}}
+    @keyframes slideL{from{opacity:0;transform:translateX(-60px)}to{opacity:1;transform:none}}
+    @keyframes slideR{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:none}}
+    @keyframes flip{from{opacity:0;transform:rotateX(-100deg) scale(.8)}to{opacity:1;transform:none}}
+    @keyframes slam{0%{opacity:0;transform:scale(2.2) rotate(-14deg)}65%{opacity:1;transform:scale(.92) rotate(1deg)}100%{opacity:1;transform:none}}
+    @keyframes winGlow{from{text-shadow:0 0 0 rgba(230,181,74,0)}to{text-shadow:0 0 26px rgba(230,181,74,.9)}}
+    @keyframes halo{0%,100%{box-shadow:0 0 0 0 rgba(230,181,74,.55)}50%{box-shadow:0 0 0 14px rgba(230,181,74,0)}}
+    @keyframes shine{from{background-position:140% 0}to{background-position:-60% 0}}
+    @keyframes rise2{from{height:0}to{height:var(--h)}}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+    .cnt{--n:var(--to);counter-reset:n var(--n);font-variant-numeric:tabular-nums}
+    .cnt::after{content:counter(n)}
+    .slide.active .cnt{animation:count 1s ease-out .55s both}
+    .standings td{font-size:19px;padding:8px 10px}
+    .source-note{font-size:14px}
+    .ast{color:var(--rose);margin-left:3px}
+
+    /* Duelos */
+    .duel{position:relative;perspective:900px;gap:64px}
+    .vs-row{grid-template-columns:62px 1fr 226px 1fr 62px}
+    .sum .vd{font-size:26px}
+    .slide.active .duel .fp.l{animation:slideL .55s cubic-bezier(.2,.8,.2,1) both}
+    .slide.active .duel .fp.r{animation:slideR .55s cubic-bezier(.2,.8,.2,1) both}
+    .vsb{position:absolute;left:50%;top:34px;width:54px;height:54px;margin-left:-27px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--ink);font:700 25px/1 "Oswald",sans-serif;z-index:2;border:3px solid var(--ink)}
+    .slide.active .vsb{animation:slam .5s cubic-bezier(.3,.7,.3,1) .45s both,halo 1.8s ease-in-out 1.1s infinite}
+    .slide.active .fm{animation:flip .5s cubic-bezier(.2,.8,.2,1.3) both;animation-delay:calc(var(--i,0) * 130ms + 600ms)}
+    .fm.now{outline:2px solid var(--cream);outline-offset:1px}
+    .slide.active .read .vd{animation:slam .55s cubic-bezier(.3,.7,.3,1) 1.9s both}
+    .slide.active .vs-val.win{animation:winGlow .7s ease-in-out 1.7s 4 alternate both}
+    .slide.active .vs-val.win.cnt{animation:count 1s ease-out .55s both,winGlow .7s ease-in-out 1.7s 4 alternate both}
+
+    /* Gráfica de columnas */
+    .chart{flex:1;min-height:0;display:grid;grid-template-columns:repeat(6,1fr);gap:18px;align-items:end;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));padding:16px 26px 12px}
+    .col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-height:0}
+    .col .v{font:700 52px/1 "Oswald",sans-serif;color:var(--cream);margin-bottom:6px}
+    .col .stage-b{width:100%;height:300px;display:flex;align-items:flex-end}
+    .col .stage-b i{display:block;width:100%;height:var(--h);border-radius:10px 10px 3px 3px;background:linear-gradient(180deg,#9fd6ff,#4a8fd0)}
+    .col.top .stage-b i{background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%) 140% 0/250% 100% no-repeat,linear-gradient(180deg,#f0c75a,#b8862a)}
+    .col.top .v{color:var(--gold)}
+    .col .n{font:700 25px/1.1 "Oswald",sans-serif;text-transform:uppercase;margin-top:10px;text-align:center}
+    .col .r{font:600 16px/1.2 "Oswald",sans-serif;letter-spacing:.12em;color:var(--dimmer);margin-top:4px}
+    .slide.active .col{animation:rise .4s ease both;animation-delay:calc(var(--i,0) * 220ms + 200ms)}
+    .slide.active .col .stage-b i{animation:rise2 1s cubic-bezier(.2,.85,.25,1.12) both;animation-delay:calc(var(--i,0) * 220ms + 350ms)}
+    .slide.active .col .v .cnt{animation:count 1s ease-out both;animation-delay:calc(var(--i,0) * 220ms + 350ms)}
+    .slide.active .col.top .stage-b i{animation:rise2 1s cubic-bezier(.2,.85,.25,1.12) .35s both,shine 1.6s ease 2.4s 3 both}
+
+    /* Consideraciones */
+    .notes{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:14px;perspective:900px}
+    .nt{border:1px solid var(--line);border-top:5px solid var(--gold);border-radius:14px;background:linear-gradient(180deg,var(--panel-2),var(--panel));padding:16px 20px;display:flex;flex-direction:column;justify-content:center}
+    .nt h3{font:700 32px/1 "Oswald",sans-serif;text-transform:uppercase}
+    .nt .k{font:700 17px/1.2 "Oswald",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:8px 0}
+    .nt p{font-size:19px;line-height:1.35;color:var(--dim)}
+    .slide.active .nt{animation:flip .6s cubic-bezier(.2,.8,.2,1.2) both;animation-delay:calc(var(--i,0) * 260ms + 250ms)}
+
+    .slide.active .sum .vd{animation:slam .55s cubic-bezier(.3,.7,.3,1) both;animation-delay:calc(var(--i,0) * 450ms + 900ms)}
+
+    /* Béisbol */
+    .big-final .club.a,.slide.active .nothing{opacity:1}
+    .slide.active .big-final .club:first-child{animation:slideL .7s cubic-bezier(.2,.8,.2,1) .35s both}
+    .slide.active .big-final .club:last-child{animation:slideR .7s cubic-bezier(.2,.8,.2,1) .35s both}
+    .big-final .club img{width:250px;height:250px}
+    .slide.active .big-final .club img{animation:float 3s ease-in-out 1.2s infinite}
+    .serie{text-align:center;font:600 20px/1.35 "Oswald",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+    .serie b{display:block;font:700 96px/1.1 "Oswald",sans-serif;color:var(--gold);white-space:nowrap}
+    .serie em{display:inline-block;margin-top:8px;padding:8px 18px;border-radius:8px;background:var(--gold);color:var(--ink);font:700 34px/1 "Oswald",sans-serif;font-style:normal}
+    .slide.active .serie b{animation:pop .7s ease .8s both}
+    .slide.active .serie em{animation:slam .55s cubic-bezier(.3,.7,.3,1) 1.5s both,halo 1.8s ease-in-out 2.2s infinite}
+    .slide.active .po .club.l{animation:slideL .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 350ms + 350ms)}
+    .slide.active .po .club.r{animation:slideR .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 350ms + 350ms)}
+    .slide.active .po .when2{animation:slam .55s cubic-bezier(.3,.7,.3,1) both;animation-delay:calc(var(--i,0) * 350ms + 800ms)}
+    .po .game{padding:24px 22px}.po .club img{width:170px;height:170px}
+
+    /* Rol */
+    .slide.active .schedule tbody tr{animation:slideL .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 160ms + 200ms)}
+    .schedule .pend{color:var(--amber);text-align:center;letter-spacing:.2em}
+  </style>
+</head>
+<body>
+  <main class="stage" id="stage">
+    <header class="topbar">
+      <div class="brand"><div class="logo-box crea-logo"><img data-logo="crea" alt="CREA Contenidos"></div><div><div class="kicker">Programa 83</div><div class="title">Programa 83 · Cartelera y Jornada 15</div><div class="sub">Béisbol · Gran final · Play off · Primera Especial J-15</div></div></div>
+      <div class="top-right"><div class="counter" id="counter">1 / 6</div><div class="logo-box tt-logo"><img data-logo="tercer" alt="Tercer Tiempo"></div></div>
+    </header>
+
+    <section class="slide active" data-slide="0">
+      <div class="cover">
+        <div class="cover-inner"><div class="cover-kicker">Tercer Tiempo · Programa 83 · Viernes 8:00 p.m.</div><h1>ESTE VIERNES<br><span>PROGRAMA 83</span></h1></div>
+        <div class="rule"></div><p class="cover-copy">Don Javier Ríos, juego 3 de la gran final en Las Vigas, play off de béisbol, la Jornada 15 y el cotorreo con Don Elmer.</p>
+        <div class="cover-grid stagger"><div class="cover-item"><b>01</b>Don Javier Ríos · Gran final, juego 3</div><div class="cover-item"><b>02</b>Liga Peroteña de Béisbol · Play off</div><div class="cover-item"><b>03</b>Primera Especial J-15 · Rol y análisis</div><div class="cover-item"><b>04</b>El cotorreo con Don Elmer</div></div>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="gran-final">
+      <div class="eyebrow">Don Javier Ríos · Liga Municipal de Las Vigas</div><h2 class="slide-title">GRAN FINAL · JUEGO 3</h2><p class="slide-sub">Serie empatada: el tercer partido define al campeón.</p>
+      <div class="games big-final">
+        <div class="game" style="grid-template-columns:1fr 300px 1fr"><div class="club"><img src="../81/img/rancho.jpg" alt="Rancho San Miguel"><div>Rancho San Miguel<small>RSM</small></div></div><div class="serie">Serie<b>1 – 1</b><em>JUEGO 3</em></div><div class="club"><img src="../81/img/petroleros.jpg" alt="Petroleros de Tenextepec"><div>Petroleros<small>de Tenextepec</small></div></div></div>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="playoffs">
+      <div class="eyebrow">Don Javier Ríos · Liga Peroteña de Béisbol</div><h2 class="slide-title">PLAY OFF · LAS SERIES</h2><p class="slide-sub">Primera edición infantil · Categoría 11 a 12 años · Series a ganar 2 de 3 juegos.</p>
+      <div class="games stagger po">
+        <div class="game"><div class="club l"><img src="../81/img/guerreros.jpg" alt="Guerreros"><div>Guerreros<small>del Fuerte</small></div></div><div class="when2">Serie 1<b>VS</b>2 de 3</div><div class="club r"><img src="../81/img/padres.jpg" alt="Padres"><div>Padres<small>Tenextepec</small></div></div></div>
+        <div class="game"><div class="club l"><img src="../81/img/cachorros.jpg" alt="Cachorros"><div>Cachorros<small>San Gerónimo</small></div></div><div class="when2">Serie 2<b>VS</b>2 de 3</div><div class="club r"><img src="../81/img/progreso.jpg" alt="El Progreso"><div>El Progreso<small>El Progreso</small></div></div></div>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="tabla">
+      <div class="eyebrow">Primera Fuerza Especial · Tras Jornada 14</div><h2 class="slide-title">TABLA DE POSICIONES</h2><p class="slide-sub">Clasificación completa antes de la Jornada 15.</p>
+      <div class="two">
+        <div class="table-wrap"><table class="standings"><thead><tr><th class="pos">Pos</th><th>Equipo</th><th class="num">PJ</th><th class="num">Pts</th><th class="num">DG</th></tr></thead><tbody>
+          <tr class="lead"><td class="pos">1</td><td class="team">Sor Juana<span class="ast">*</span></td><td class="num">13</td><td class="num pts">32</td><td class="num">+28</td></tr>
+          <tr><td class="pos">2</td><td class="team">Red Bull&#39;s</td><td class="num">13</td><td class="num pts">26</td><td class="num">+14</td></tr>
+          <tr><td class="pos">3</td><td class="team">Galaxi</td><td class="num">13</td><td class="num pts">26</td><td class="num">+13</td></tr>
+          <tr><td class="pos">4</td><td class="team">Real Victoria</td><td class="num">13</td><td class="num pts">25</td><td class="num">+13</td></tr>
+          <tr><td class="pos">5</td><td class="team">Arsenal</td><td class="num">13</td><td class="num pts">25</td><td class="num">+6</td></tr>
+          <tr><td class="pos">6</td><td class="team">Juárez F.C.</td><td class="num">12</td><td class="num pts">25</td><td class="num">+5</td></tr>
+          <tr><td class="pos">7</td><td class="team">Molinos</td><td class="num">13</td><td class="num pts">23</td><td class="num">0</td></tr>
+          <tr><td class="pos">8</td><td class="team">Halcones</td><td class="num">13</td><td class="num pts">21</td><td class="num">+4</td></tr>
+          <tr><td class="pos">9</td><td class="team">Sabinal</td><td class="num">13</td><td class="num pts">21</td><td class="num">+3</td></tr>
+        </tbody></table></div>
+        <div class="table-wrap"><table class="standings"><thead><tr><th class="pos">Pos</th><th>Equipo</th><th class="num">PJ</th><th class="num">Pts</th><th class="num">DG</th></tr></thead><tbody>
+          <tr><td class="pos">10</td><td class="team">Dep. Guerrero</td><td class="num">13</td><td class="num pts">20</td><td class="num">+10</td></tr>
+          <tr><td class="pos">11</td><td class="team">Liverpool</td><td class="num">13</td><td class="num pts">20</td><td class="num">+2</td></tr>
+          <tr><td class="pos">12</td><td class="team">Micheleros</td><td class="num">13</td><td class="num pts">18</td><td class="num">−4</td></tr>
+          <tr><td class="pos">13</td><td class="team">Pinochos<span class="ast">*</span></td><td class="num">12</td><td class="num pts">11</td><td class="num">−14</td></tr>
+          <tr><td class="pos">14</td><td class="team">Ranger&#39;s</td><td class="num">12</td><td class="num pts">10</td><td class="num">−1</td></tr>
+          <tr><td class="pos">15</td><td class="team">Aferrados<span class="ast">*</span></td><td class="num">13</td><td class="num pts">10</td><td class="num">−9</td></tr>
+          <tr><td class="pos">16</td><td class="team">Tiburones</td><td class="num">12</td><td class="num pts">7</td><td class="num">−15</td></tr>
+          <tr><td class="pos">17</td><td class="team">Manchester<span class="ast">*</span></td><td class="num">13</td><td class="num pts">6</td><td class="num">−28</td></tr>
+          <tr><td class="pos">18</td><td class="team">Bad&#39;s</td><td class="num">13</td><td class="num pts">3</td><td class="num">−32</td></tr>
+        </tbody></table></div>
+      </div>
+      <div class="source-note">Juárez F.C., Pinochos, Ranger&#39;s y Tiburones tienen 12 partidos; los demás, 13 · * Equipos con marcador señalado con asterisco</div>
+    </section>
+
+    <section class="slide" data-slide="rol-1">
+      <div class="eyebrow">Primera Fuerza Especial · J-15</div><h2 class="slide-title">ROL DE JUEGOS · PARTE 1</h2><p class="slide-sub">Sábado 5 y domingo 6 de diciembre. Resaltados: los partidos que analizamos.</p>
+      <div class="table-wrap"><table class="schedule"><thead><tr><th>Local</th><th>Visitante</th><th>Hora</th><th>Campo</th><th>Día</th></tr></thead><tbody>
+        <tr class="hot sab"><td>Sor Juana</td><td>Liverpool</td><td class="time">18:30</td><td>Estadio</td><td class="center">Sáb</td></tr>
+        <tr class="sab"><td>Pinochos</td><td>Bad&#39;s</td><td class="time">20:30</td><td>Estadio</td><td class="center">Sáb</td></tr>
+        <tr class="hot"><td>Halcones</td><td>Red Bull&#39;s</td><td class="time">8:00</td><td>Estadio</td><td class="center">Dom</td></tr>
+        <tr><td>Juárez F.C.</td><td>Manchester</td><td class="time">8:00</td><td>Ferrocarrilero (2)</td><td class="center">Dom</td></tr>
+        <tr><td>Ranger&#39;s</td><td>Dep. Guerrero</td><td class="time">8:00</td><td>Libertad</td><td class="center">Dom</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section class="slide" data-slide="rol-2">
+      <div class="eyebrow">Primera Fuerza Especial · J-15</div><h2 class="slide-title">ROL DE JUEGOS · PARTE 2</h2><p class="slide-sub">Domingo 6 de diciembre. Sabinal vs Real Victoria queda pendiente.</p>
+      <div class="table-wrap"><table class="schedule"><thead><tr><th>Local</th><th>Visitante</th><th>Hora</th><th>Campo</th><th>Día</th></tr></thead><tbody>
+        <tr><td>Aferrados</td><td>Tiburones</td><td class="time">8:00</td><td>Benito Juárez</td><td class="center">Dom</td></tr>
+        <tr><td>Micheleros</td><td>Arsenal</td><td class="time">10:00</td><td>Bachiller</td><td class="center">Dom</td></tr>
+        <tr class="hot"><td>Molinos</td><td>Galaxi</td><td class="time">10:00</td><td>Estadio</td><td class="center">Dom</td></tr>
+        <tr><td>Sabinal</td><td>Real Victoria</td><td class="pend" colspan="3">Pendiente</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <nav class="nav"><div class="keys">Navegación: <b>←</b> <b>→</b> · <b>Espacio</b> · <b>F</b> pantalla completa</div><div class="dots" id="dots"></div></nav>
+  </main>
+  <div class="mobile-nav"><button id="prevBtn" type="button">‹ Anterior</button><button id="nextBtn" type="button">Siguiente ›</button></div>
+  <script>
+    // Índice de entrada para escalonar las animaciones
+    document.querySelectorAll('tbody tr, .stagger > *, .fgrid > *, .lower .vs-row, .chart > *, .notes > *').forEach((el) => {
+      el.style.setProperty('--i', [...el.parentElement.children].indexOf(el))
+    })
+  </script>
+  <script src="../52/logos.js"></script>
+  <script src="../52/deck.js"></script>
+</body>
+</html>

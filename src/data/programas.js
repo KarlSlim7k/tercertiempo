@@ -362,6 +362,16 @@ export const PROGRAMAS = [
       analisis: 'programas/82/analisis.html',
     },
   },
+  {
+    numero: 83,
+    titulo: 'Programa 83',
+    liga: 'Don Javier Ríos · Gran final de béisbol, juego 3 · Play off Liga Peroteña · Primera Fuerza Especial J-15 · Análisis y quiniela · El cotorreo con Don Elmer',
+    decks: {
+      horarios: 'programas/83/horarios.html',
+      resultados: null,
+      analisis: 'programas/83/analisis.html',
+    },
+  },
 ]
 
 export function ultimoPrograma() {

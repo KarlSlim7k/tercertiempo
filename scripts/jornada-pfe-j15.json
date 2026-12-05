@@ -1,0 +1,16 @@
+{
+  "id": "pfe-j15",
+  "nombre": "Jornada 15",
+  "liga": "Primera Fuerza Especial",
+  "programa_resultados": 84,
+  "partidos": [
+    {"orden": 1, "local": "Sor Juana", "visitante": "Liverpool", "pos_local": 1, "pos_visitante": 11, "pts_local": 32, "pts_visitante": 20, "inicio": "2026-12-05T18:30:00-06:00", "campo": "Estadio"},
+    {"orden": 2, "local": "Pinochos", "visitante": "Bad's", "pos_local": 13, "pos_visitante": 18, "pts_local": 11, "pts_visitante": 3, "inicio": "2026-12-05T20:30:00-06:00", "campo": "Estadio"},
+    {"orden": 3, "local": "Halcones", "visitante": "Red Bull's", "pos_local": 8, "pos_visitante": 2, "pts_local": 21, "pts_visitante": 26, "inicio": "2026-12-06T08:00:00-06:00", "campo": "Estadio"},
+    {"orden": 4, "local": "Juárez F.C.", "visitante": "Manchester", "pos_local": 6, "pos_visitante": 17, "pts_local": 25, "pts_visitante": 6, "inicio": "2026-12-06T08:00:00-06:00", "campo": "Ferrocarrilero (2)"},
+    {"orden": 5, "local": "Ranger's", "visitante": "Dep. Guerrero", "pos_local": 14, "pos_visitante": 10, "pts_local": 10, "pts_visitante": 20, "inicio": "2026-12-06T08:00:00-06:00", "campo": "Libertad"},
+    {"orden": 6, "local": "Aferrados", "visitante": "Tiburones", "pos_local": 15, "pos_visitante": 16, "pts_local": 10, "pts_visitante": 7, "inicio": "2026-12-06T08:00:00-06:00", "campo": "Benito Juárez"},
+    {"orden": 7, "local": "Micheleros", "visitante": "Arsenal", "pos_local": 12, "pos_visitante": 5, "pts_local": 18, "pts_visitante": 25, "inicio": "2026-12-06T10:00:00-06:00", "campo": "Bachiller"},
+    {"orden": 8, "local": "Molinos", "visitante": "Galaxi", "pos_local": 7, "pos_visitante": 3, "pts_local": 23, "pts_visitante": 26, "inicio": "2026-12-06T10:00:00-06:00", "campo": "Estadio"}
+  ]
+}
