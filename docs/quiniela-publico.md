@@ -4,7 +4,7 @@ Los espectadores eligen local, empate o visitante desde el celular y sus apodos 
 
 | Para quién | Enlace |
 |---|---|
-| Público | `https://tercertiempo-tau.vercel.app/q` (corto; lleva a `/#/quiniela`) |
+| Público | `https://tt.crea-contenidos.com/juega` (lleva a `/#/quiniela`) |
 | Moderación | `https://tercertiempo-tau.vercel.app/#/quiniela/moderar` |
 | vMix | `https://tercertiempo-tau.vercel.app/#/cintillo` |
 

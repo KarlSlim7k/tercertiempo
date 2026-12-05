@@ -4,6 +4,8 @@ import { porcentajes, useCintillo } from '../lib/publico.js'
 import './cintillo.css'
 
 const NOMBRES_POR_VUELTA = 4
+// Enlace del público: la redirección de /juega está en vercel.json.
+const DIRECCION = 'tt.crea-contenidos.com/juega'
 
 // Una pantalla por cada grupo de apodos de cada partido con votos.
 function armarPaginas(partidos) {
@@ -49,8 +51,6 @@ export default function Cintillo() {
   const pagina = paginas.length ? paginas[turno % paginas.length] : null
   const final = pagina && ganador(pagina.partido)
   const eleccion = (r, partido) => (r === 'E' ? 'Empate' : r === 'L' ? partido.local : partido.visitante)
-  // Enlace corto: la redirección de /q está en vercel.json.
-  const direccion = `${window.location.host}/q`
 
   return (
     <div className={`ct ${params.get('pos') === 'arriba' ? 'ct-arriba' : ''}`}>
@@ -104,7 +104,7 @@ export default function Cintillo() {
 
       <div className="ct-invita">
         <span>Participa en</span>
-        <strong>{direccion}</strong>
+        <strong>{DIRECCION}</strong>
       </div>
     </div>
   )
