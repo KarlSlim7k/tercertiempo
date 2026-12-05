@@ -9,6 +9,7 @@ const NAV_ITEMS = [
   { to: '/ligas', label: 'Ligas' },
   { to: '/resultados', label: 'Resultados' },
   { to: '/pronosticos', label: 'Pronósticos' },
+  { to: '/quiniela', label: 'Quiniela', end: true },
   { to: '/presentaciones', label: 'Presentaciones' },
 ]
 

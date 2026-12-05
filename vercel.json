@@ -1,0 +1,4 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [{ "source": "/q", "destination": "/#/quiniela", "permanent": false }]
+}

@@ -8,6 +8,9 @@ import Presentaciones from './pages/Presentaciones.jsx'
 import Pronosticos from './pages/Pronosticos.jsx'
 import PronosticosEnVivo from './pages/PronosticosEnVivo.jsx'
 import Vivo from './pages/Vivo.jsx'
+import QuinielaPublico from './pages/QuinielaPublico.jsx'
+import ModerarQuiniela from './pages/ModerarQuiniela.jsx'
+import Cintillo from './pages/Cintillo.jsx'
 import PrimeraFuerzaEspecial from './pages/ligas/PrimeraFuerzaEspecial.jsx'
 import PrimeraA from './pages/ligas/PrimeraA.jsx'
 
@@ -16,7 +19,7 @@ const RUTA_PANTALLA = '/pronosticos/envivo'
 
 export default function App() {
   const { pathname } = useLocation()
-  const pantallaCompleta = pathname === RUTA_PANTALLA || pathname.startsWith('/vivo/')
+  const pantallaCompleta = pathname === RUTA_PANTALLA || pathname === '/cintillo' || pathname.startsWith('/vivo/')
 
   return (
     <div className="min-h-screen">
@@ -32,6 +35,9 @@ export default function App() {
         <Route path={RUTA_PANTALLA} element={<PronosticosEnVivo />} />
         <Route path="/presentaciones" element={<Presentaciones />} />
         <Route path="/vivo/:tipo/:accion?" element={<Vivo />} />
+        <Route path="/quiniela" element={<QuinielaPublico />} />
+        <Route path="/quiniela/moderar" element={<ModerarQuiniela />} />
+        <Route path="/cintillo" element={<Cintillo />} />
       </Routes>
 
       {!pantallaCompleta && <SiteFooter />}
