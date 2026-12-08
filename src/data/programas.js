@@ -372,6 +372,16 @@ export const PROGRAMAS = [
       analisis: 'programas/83/analisis.html',
     },
   },
+  {
+    numero: 84,
+    titulo: 'Programa 84',
+    liga: 'Pamela Arcudia, aguas abiertas y triatlón · Primera Fuerza Especial J-15 · Resultados, tabla y comparativa J-14 vs J-15',
+    decks: {
+      horarios: 'programas/84/horarios.html',
+      resultados: 'programas/84/resultados.html',
+      analisis: 'programas/84/analisis.html',
+    },
+  },
 ]
 
 export function ultimoPrograma() {
