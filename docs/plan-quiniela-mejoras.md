@@ -43,13 +43,13 @@ Sigue el patrón que ya describe `FUTURAS.md`: estado en `server.js` + `normaliz
 
 | # | Tarea | Dónde |
 |---|---|---|
-| 4.1 | El servidor local guarda el PIN de 6 dígitos en un archivo de configuración fuera del repositorio y llama a Supabase por RPC; el navegador del panel nunca lo ve | `server.js` |
-| 4.2 | Endpoints `GET /api/quiniela` (apodos, estados, conteos) y `POST /api/quiniela/moderar`, `POST /api/quiniela/aire` | `server.js` |
-| 4.3 | Pestaña «Quiniela público» en el panel: lista de apodos con aprobar/rechazar, selector de partido y botón «Mostrar al aire» | `index.html` |
-| 4.4 | Salida `overlay.html?section=quiniela`: el cintillo actual (porcentajes + apodos) con el estilo y animaciones del paquete, y soporte de `position=top`, `scale`, `duration` | `overlay.html`, `theme.css` |
-| 4.5 | Botones grandes en la vista Operador: Mostrar/Quitar cintillo, Siguiente partido, Aprobar pendientes | `index.html` (vista `?view=operador`) |
-| 4.6 | Atajos de la X-Touch (`quiniela-mostrar`, `quiniela-siguiente`) y registro en `airlog` | `server.js`, `XTOUCH-MARCADOR.md` |
-| 4.7 | Pruebas con `node --test` y actualizar `README.txt` y `FUTURAS.md` | `test/` |
+| 4.1 ✅ | El servidor local guarda el PIN de 6 dígitos en un archivo de configuración fuera del repositorio y llama a Supabase por RPC; el navegador del panel nunca lo ve | `server.js` |
+| 4.2 ✅ | Endpoints `GET /api/quiniela` (apodos, estados, conteos) y `POST /api/quiniela/moderar`, `POST /api/quiniela/aire` | `server.js` |
+| 4.3 ✅ | Pestaña «Quiniela público» en el panel: lista de apodos con aprobar/rechazar, selector de partido y botón «Mostrar al aire» | `index.html` |
+| 4.4 ✅ | Salida `overlay.html?section=quiniela`: el cintillo actual (porcentajes + apodos) con el estilo y animaciones del paquete, y soporte de `position=top`, `scale`, `duration` | `overlay.html`, `theme.css` |
+| 4.5 ✅ | Botones grandes en la vista Operador: Mostrar/Quitar cintillo, Siguiente partido, Aprobar pendientes | `index.html` (vista `?view=operador`) |
+| 4.6 ✅ | Atajos de la X-Touch (`quiniela-mostrar`, `quiniela-siguiente`) y registro en `airlog` | `server.js`, `XTOUCH-MARCADOR.md` |
+| 4.7 ✅ | Pruebas con `node --test` y actualizar `README.txt` y `FUTURAS.md` | `test/` |
 
 Decisiones previas: el panel no tiene contraseña, así que debe usarse solo en la red del estudio; si hay corte de internet, el overlay conserva lo último que mostró.
 
