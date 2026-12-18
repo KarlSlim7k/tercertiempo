@@ -25,7 +25,8 @@
   --muted-2:    var(--dimmer);
 }
 
-html, body { background: var(--paper); overflow-x: hidden; }
+html { background: var(--paper); overflow-x: hidden; }
+body { background: var(--paper); overflow-x: clip; }
 
 body {
   font-family: Arial, Helvetica, sans-serif;
