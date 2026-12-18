@@ -74,14 +74,17 @@ export default function ModerarQuiniela() {
             PIN de administrador
             <input
               type="password"
+              inputMode="numeric"
+              pattern="[0-9]{6}"
+              maxLength={6}
               autoComplete="off"
               value={escrito}
-              onChange={(e) => setEscrito(e.target.value)}
+              onChange={(e) => setEscrito(e.target.value.replace(/\D/g, "").slice(0, 6))}
               className="block mt-1 rounded-sm px-3 py-2"
               style={campo}
             />
           </label>
-          <button type="submit" className="programa-card-btn" disabled={!escrito}>
+          <button type="submit" className="programa-card-btn" disabled={escrito.length !== 6}>
             Entrar
           </button>
         </form>

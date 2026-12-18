@@ -18,10 +18,10 @@ Hoy el PIN vive como hash en `public.config` (`admin_pin_hash`) y lo valida `pri
 
 | # | Tarea | Dónde |
 |---|---|---|
-| 2.1 | Migración con `privado.admin_ok` que exija `^[0-9]{6}$` antes de comparar el hash | `supabase/migrations/` (nueva) |
-| 2.2 | Cambio del PIN: **un solo paso con tu intervención**: tú eliges los 6 dígitos y se guarda su hash con `crypt(..., gen_salt('bf'))` en `config`. El PIN nunca se escribe en el chat ni en el repositorio | SQL manual o comando nuevo `pronosticos-admin.mjs set-admin-pin` (pide el PIN nuevo en consola) |
-| 2.3 | Actualizar `SUPABASE_ADMIN_PIN` en `.env.local` | local |
-| 2.4 | Campo de PIN con `inputmode="numeric"`, `maxLength=6`, solo dígitos, en la página de moderación | `src/pages/ModerarQuiniela.jsx` |
+| 2.1 ✅ | Migración con `privado.admin_ok` que exija `^[0-9]{6}$` antes de comparar el hash | `supabase/migrations/` (nueva) |
+| 2.2 ✅ | Cambio del PIN: **un solo paso con tu intervención**: tú eliges los 6 dígitos y se guarda su hash con `crypt(..., gen_salt('bf'))` en `config`. El PIN nunca se escribe en el chat ni en el repositorio | SQL manual o comando nuevo `pronosticos-admin.mjs set-admin-pin` (pide el PIN nuevo en consola) |
+| 2.3 ✅ | Actualizar `SUPABASE_ADMIN_PIN` en `.env.local` | local |
+| 2.4 ✅ | Campo de PIN con `inputmode="numeric"`, `maxLength=6`, solo dígitos, en la página de moderación | `src/pages/ModerarQuiniela.jsx` |
 | 2.5 | Freno de intentos: tras 5 fallos seguidos, bloqueo temporal (hoy solo hay una pausa de 0.5 s) | migración, tabla de intentos |
 | 2.6 | **Decidido:** los PIN de los conductores (Pedro, Doctor, Héctor) se quedan como están, en 4 dígitos. Solo cambia el PIN de administrador/moderación. `admin_set_pin` no se toca | sin cambios |
 
