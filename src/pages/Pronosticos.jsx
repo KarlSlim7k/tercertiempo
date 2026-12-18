@@ -510,7 +510,7 @@ function PartidoCard({ partido, jugadores, pronosticos, sesion, ahora }) {
         <div className="text-right">
           <p className="font-bold" style={{ color: 'var(--cream)' }}>{partido.local}</p>
           <p className="text-[11px]" style={{ color: 'var(--dimmer)' }}>
-            {partido.pos_local}.º · {partido.pts_local} pts
+            {partido.pos_local != null ? `${partido.pos_local}.º · ${partido.pts_local} pts` : ''}
           </p>
         </div>
         <div
@@ -522,7 +522,7 @@ function PartidoCard({ partido, jugadores, pronosticos, sesion, ahora }) {
         <div>
           <p className="font-bold" style={{ color: 'var(--cream)' }}>{partido.visitante}</p>
           <p className="text-[11px]" style={{ color: 'var(--dimmer)' }}>
-            {partido.pos_visitante}.º · {partido.pts_visitante} pts
+            {partido.pos_visitante != null ? `${partido.pos_visitante}.º · ${partido.pts_visitante} pts` : ''}
           </p>
         </div>
       </div>

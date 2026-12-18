@@ -84,7 +84,7 @@ export default function Cintillo() {
                 ))
               ) : (
                 <span>
-                  {pagina.partido.local} vs {pagina.partido.visitante} · {pagina.pct.total} voto
+                  {pagina.partido.liga ? `${pagina.partido.liga} · ` : ''}{pagina.partido.local} vs {pagina.partido.visitante} · {pagina.pct.total} voto
                   {pagina.pct.total === 1 ? '' : 's'}
                 </span>
               )}

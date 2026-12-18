@@ -176,7 +176,7 @@ export default function PronosticosEnVivo() {
                 </div>
                 <div className="flex flex-col justify-center text-right leading-tight min-w-0">
                   <span className="font-bold text-[1.2em] truncate" style={{ color: 'var(--cream)' }}>{p.local}</span>
-                  <span className="text-[0.55em]" style={{ color: 'var(--dimmer)' }}>{p.pos_local}.º · {p.pts_local} pts</span>
+                  <span className="text-[0.55em]" style={{ color: 'var(--dimmer)' }}>{p.pos_local != null ? `${p.pos_local}.º · ${p.pts_local} pts` : ''}</span>
                 </div>
                 <div className="flex items-center justify-center">
                   <span
@@ -188,7 +188,7 @@ export default function PronosticosEnVivo() {
                 </div>
                 <div className="flex flex-col justify-center leading-tight min-w-0">
                   <span className="font-bold text-[1.2em] truncate" style={{ color: 'var(--cream)' }}>{p.visitante}</span>
-                  <span className="text-[0.55em]" style={{ color: 'var(--dimmer)' }}>{p.pos_visitante}.º · {p.pts_visitante} pts</span>
+                  <span className="text-[0.55em]" style={{ color: 'var(--dimmer)' }}>{p.pos_visitante != null ? `${p.pos_visitante}.º · ${p.pts_visitante} pts` : ''}</span>
                 </div>
                 {jugadores.map((j) => (
                   <div key={j.id} className="py-[0.35em] flex flex-col">

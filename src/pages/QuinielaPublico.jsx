@@ -61,7 +61,7 @@ export default function QuinielaPublico() {
       </h1>
       {datos?.jornada && (
         <p className="mt-1 text-sm" style={{ color: 'var(--dim)' }}>
-          {datos.jornada.liga} · {datos.jornada.nombre}
+          {[...new Set(partidos.map((p) => p.liga))].join(' y ') || datos.jornada.liga}
         </p>
       )}
 
@@ -109,7 +109,7 @@ export default function QuinielaPublico() {
           return (
             <li key={p.id} className="rounded-sm p-3" style={panel}>
               <p className="text-[11px] flex justify-between gap-2" style={{ color: 'var(--dimmer)' }}>
-                <span>{formatoInicio(p.inicio)}</span>
+                <span>{p.liga ? `${p.liga} · ` : ''}{formatoInicio(p.inicio)}</span>
                 <span style={{ color: cerrado ? 'var(--rose)' : 'var(--gold)' }}>
                   {guardando === p.id ? 'Guardando…' : cerrado ? 'Cerrado' : elegido ? 'Guardado' : 'Elige'}
                 </span>

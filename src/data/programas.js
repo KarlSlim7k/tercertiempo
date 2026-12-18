@@ -382,6 +382,16 @@ export const PROGRAMAS = [
       analisis: 'programas/84/analisis.html',
     },
   },
+  {
+    numero: 85,
+    titulo: 'Programa 85',
+    liga: 'Cruz Azul bicampeón · Festejos con el doctor Gabriel · Primera Fuerza Especial J-16 y Primera Fuerza A J-1 · Quiniela · El cotorreo con Don Elmer',
+    decks: {
+      horarios: 'programas/85/horarios.html',
+      resultados: null,
+      analisis: null,
+    },
+  },
 ]
 
 export function ultimoPrograma() {

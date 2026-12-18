@@ -1,0 +1,17 @@
+{
+  "id": "pfe-j16",
+  "nombre": "Jornada 16",
+  "liga": "Primera Fuerza Especial",
+  "programa_resultados": 86,
+  "partidos": [
+    {"orden": 1, "local": "Red Bull's", "visitante": "Micheleros", "pos_local": 4, "pos_visitante": 12, "pts_local": 27, "pts_visitante": 19, "inicio": "2026-12-20T08:00:00-06:00", "campo": "Estadio"},
+    {"orden": 2, "local": "Arsenal", "visitante": "Sor Juana", "pos_local": 5, "pos_visitante": 1, "pts_local": 26, "pts_visitante": 35, "inicio": "2026-12-20T08:00:00-06:00", "campo": "Fco. I Madero"},
+    {"orden": 3, "local": "Dep. Guerrero", "visitante": "Molinos", "pos_local": 10, "pos_visitante": 7, "pts_local": 20, "pts_visitante": 23, "inicio": "2026-12-20T08:00:00-06:00", "campo": "Vicente Gro."},
+    {"orden": 4, "local": "Real Victoria", "visitante": "Aferrados", "pos_local": 6, "pos_visitante": 15, "pts_local": 25, "pts_visitante": 10, "inicio": "2026-12-20T08:00:00-06:00", "campo": "Gpe. Victoria"},
+    {"orden": 5, "local": "Bad's", "visitante": "Halcones", "pos_local": 18, "pos_visitante": 8, "pts_local": 4, "pts_visitante": 22, "inicio": "2026-12-20T10:00:00-06:00", "campo": "Estadio"},
+    {"orden": 6, "local": "Galaxi", "visitante": "Sabinal", "pos_local": 2, "pos_visitante": 9, "pts_local": 29, "pts_visitante": 21, "inicio": "2026-12-20T11:00:00-06:00", "campo": "La Gloria"},
+    {"orden": 7, "local": "Manchester", "visitante": "Ranger's", "pos_local": 17, "pos_visitante": 13, "pts_local": 6, "pts_visitante": 13, "inicio": "2026-12-20T12:00:00-06:00", "campo": "Fco. I Madero"},
+    {"orden": 8, "local": "Tiburones", "visitante": "Pinochos", "pos_local": 16, "pos_visitante": 14, "pts_local": 7, "pts_visitante": 12, "inicio": "2026-12-20T12:00:00-06:00", "campo": "Estadio"},
+    {"orden": 9, "local": "Liverpool", "visitante": "Juárez F.C.", "pos_local": 11, "pos_visitante": 3, "pts_local": 20, "pts_visitante": 28, "inicio": "2026-12-20T13:00:00-06:00", "campo": "La Gloria"}
+  ]
+}

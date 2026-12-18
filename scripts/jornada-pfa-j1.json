@@ -1,0 +1,17 @@
+{
+  "id": "pfa-j1",
+  "nombre": "Jornada 1",
+  "liga": "Primera Fuerza A",
+  "programa_resultados": 86,
+  "partidos": [
+    {"orden": 1, "local": "Pumas", "visitante": "Bravos", "inicio": "2026-12-20T08:00:00-06:00", "campo": "R. Figueroa"},
+    {"orden": 2, "local": "Racing", "visitante": "Mi Barrio", "inicio": "2026-12-20T10:00:00-06:00", "campo": "Flores Magón"},
+    {"orden": 3, "local": "Barrio Unido", "visitante": "P.S.G", "inicio": "2026-12-20T10:00:00-06:00", "campo": "C. Azteca"},
+    {"orden": 4, "local": "Correcaminos", "visitante": "Victoria FC", "inicio": "2026-12-20T10:00:00-06:00", "campo": "Cerro de León"},
+    {"orden": 5, "local": "Viveros", "visitante": "Pescados", "inicio": "2026-12-20T10:00:00-06:00", "campo": "Col. 20 nov"},
+    {"orden": 6, "local": "Jardín", "visitante": "Sarabia", "inicio": "2026-12-20T10:00:00-06:00", "campo": "Vicente Gro."},
+    {"orden": 7, "local": "Boca Jr", "visitante": "Cuervos", "inicio": "2026-12-20T12:00:00-06:00", "campo": "Los Altos"},
+    {"orden": 8, "local": "Everton", "visitante": "Napoles", "inicio": "2026-12-20T14:00:00-06:00", "campo": "Estadio"},
+    {"orden": 9, "local": "Coyites Neza", "visitante": "Molinos", "inicio": "2026-12-20T14:00:00-06:00", "campo": "La Toma"}
+  ]
+}
