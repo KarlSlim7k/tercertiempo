@@ -31,11 +31,11 @@ Orden obligatorio: aplicar 2.1 y 2.2 juntos, porque con la regla nueva el PIN ac
 
 | # | Tarea | Dónde |
 |---|---|---|
-| 3.1 | Filtros Pendientes / Aprobados / Rechazados y buscador | `ModerarQuiniela.jsx` |
-| 3.2 | Botón «Aprobar todos los pendientes» (con confirmación) | `ModerarQuiniela.jsx` + función `publico_moderar_lote` |
-| 3.3 | Aviso cuando llegan apodos nuevos: contador en el título de la pestaña y sonido opcional | `ModerarQuiniela.jsx` |
-| 3.4 | Ver qué votó cada persona (detalle por apodo) | `publico_moderar_lista` ampliada |
-| 3.5 | Lista de apodos bloqueados (palabras prohibidas) que manda a «pendiente» o rechaza solo | migración + `publico_votar` |
+| 3.1 ✅ | Filtros Pendientes / Aprobados / Rechazados y buscador | `ModerarQuiniela.jsx` |
+| 3.2 ✅ | Botón «Aprobar todos los pendientes» (con confirmación) | `ModerarQuiniela.jsx` + función `publico_moderar_lote` |
+| 3.3 ✅ | Aviso cuando llegan apodos nuevos: contador en el título de la pestaña y sonido opcional | `ModerarQuiniela.jsx` |
+| 3.4 ✅ | Ver qué votó cada persona (detalle por apodo) | `publico_moderar_lista` ampliada |
+| 3.5 ✅ | Lista de apodos bloqueados (palabras prohibidas) que manda a «pendiente» o rechaza solo | migración + `publico_votar` |
 
 ## Fase 4 · Integración con `crea_overlays_vmix`
 
