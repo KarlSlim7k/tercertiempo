@@ -254,6 +254,21 @@
     .slide.active .schedule tbody tr{animation:slideL .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 160ms + 200ms)}
     .schedule .pend{color:var(--amber);text-align:center;letter-spacing:.2em}
   </style>
+<style>
+    .qn .pub{font-size:18px;letter-spacing:.02em;white-space:nowrap}
+    .qn .pub b{font-weight:700}.qn .pub b.top{color:var(--gold)}.qn .pub b:not(.top){color:var(--dim)}
+    .qn .pub i{font-style:normal;color:var(--dimmer);padding:0 3px}
+    .qn .pub small{display:block;font:600 12px/1 "Oswald",sans-serif;letter-spacing:.1em;color:var(--dimmer);margin-top:3px}
+    .qn .pc .pr{display:block;margin:0 auto;width:92px;padding:5px 0;border-radius:8px;font-size:20px;line-height:1;border:2px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:var(--cream)}
+    .qn .pc .pr small{font:600 11px/1 "Oswald",sans-serif;letter-spacing:.1em;color:inherit;opacity:.85;display:block;margin-top:2px}
+    .qn .pc .pr.ex{border-color:rgba(95,210,139,.7);background:rgba(95,210,139,.2);color:var(--green)}
+    .qn .pc .pr.ac{border-color:rgba(230,181,74,.7);background:rgba(230,181,74,.18);color:var(--gold)}
+    .qn .pc .pr.fa{border-color:rgba(255,118,118,.45);background:rgba(255,118,118,.1);color:var(--dimmer)}
+    .qn .when.fin{color:var(--green);font-size:20px}
+    .qn tfoot td{border-top:2px solid rgba(230,181,74,.48);border-bottom:0;font-size:20px;color:var(--gold);padding-top:8px}
+    .qn tfoot td.lbl{text-align:right;color:var(--dim);letter-spacing:.12em}
+    .live-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--dimmer);margin-right:6px}.live-dot.on{background:var(--green)}
+  </style>
 </head>
 <body>
   <main class="stage" id="stage">
@@ -387,21 +402,21 @@
     </section>
 
     <section class="slide" data-slide="quiniela">
-      <div class="eyebrow">Quiniela · Primera Fuerza Especial</div><h2 class="slide-title">QUINIELA · JORNADA 16</h2><p class="slide-sub">1 punto por acertar el resultado y +2 por el marcador exacto.</p>
+      <div class="eyebrow">Quiniela · Primera Fuerza Especial</div><h2 class="slide-title">QUINIELA · JORNADA 16</h2><p class="slide-sub">1 punto por acertar el resultado y +2 por el marcador exacto. Se actualiza sola.</p>
       <div class="table-wrap" style="padding:4px 18px">
-        <table class="qn"><thead><tr><th style="width:5%">Pos</th><th style="width:17%;text-align:right">Local</th><th style="width:5%">Pts</th><th style="width:4%"></th><th style="width:5%">Pts</th><th style="width:17%;text-align:left">Visitante</th><th style="width:5%">Pos</th><th style="width:11%">Cuándo</th><th style="width:10%">Pedro</th><th style="width:10%">Gabriel</th><th style="width:10%">Héctor</th></tr></thead><tbody>
-          <tr><td class="ps">4</td><td class="loc">Red Bull&#39;s</td><td class="pt">27</td><td class="vsx">vs</td><td class="pt">18</td><td class="vis">Micheleros</td><td class="ps">12</td><td class="when">Dom 8:00</td><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td></tr>
-          <tr class="hot"><td class="ps">5</td><td class="loc">Arsenal</td><td class="pt">26</td><td class="vsx">vs</td><td class="pt">35</td><td class="vis">Sor Juana<span class="star">★</span></td><td class="ps">1</td><td class="when">Dom 8:00</td><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td></tr>
-          <tr><td class="ps">10</td><td class="loc">Dep. Guerrero</td><td class="pt">20</td><td class="vsx">vs</td><td class="pt">23</td><td class="vis">Molinos</td><td class="ps">7</td><td class="when">Dom 8:00</td><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td></tr>
-          <tr><td class="ps">6</td><td class="loc">Real Victoria</td><td class="pt">25</td><td class="vsx">vs</td><td class="pt">10</td><td class="vis">Aferrados</td><td class="ps">15</td><td class="when">Dom 8:00</td><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td></tr>
-          <tr><td class="ps">18</td><td class="loc">Bad&#39;s</td><td class="pt">4</td><td class="vsx">vs</td><td class="pt">22</td><td class="vis">Halcones</td><td class="ps">8</td><td class="when">Dom 10:00</td><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td></tr>
-          <tr class="hot"><td class="ps">2</td><td class="loc">Galaxi</td><td class="pt">29</td><td class="vsx">vs</td><td class="pt">21</td><td class="vis">Sabinal<span class="star">★</span></td><td class="ps">9</td><td class="when">Dom 11:00</td><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td></tr>
-          <tr><td class="ps">17</td><td class="loc">Manchester</td><td class="pt">6</td><td class="vsx">vs</td><td class="pt">13</td><td class="vis">Ranger&#39;s</td><td class="ps">13</td><td class="when">Dom 12:00</td><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td></tr>
-          <tr><td class="ps">16</td><td class="loc">Tiburones</td><td class="pt">10</td><td class="vsx">vs</td><td class="pt">12</td><td class="vis">Pinochos</td><td class="ps">14</td><td class="when">Dom 12:00</td><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td></tr>
-          <tr class="hot"><td class="ps">11</td><td class="loc">Liverpool</td><td class="pt">20</td><td class="vsx">vs</td><td class="pt">28</td><td class="vis">Juárez F.C.<span class="star">★</span></td><td class="ps">3</td><td class="when">Dom 13:00</td><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td></tr>
-        </tbody></table>
+        <table class="qn"><thead><tr><th style="width:5%">Pos</th><th style="width:15%;text-align:right">Local</th><th style="width:4%"></th><th style="width:15%;text-align:left">Visitante</th><th style="width:5%">Pos</th><th style="width:10%">Cuándo</th><th style="width:16%">Público</th><th style="width:10%">Pedro</th><th style="width:10%">Gabriel</th><th style="width:10%">Héctor</th></tr></thead><tbody>
+          <tr data-l="Red Bull&#39;s" data-v="Micheleros"><td class="ps">4</td><td class="loc">Red Bull&#39;s</td><td class="vsx">vs</td><td class="vis">Micheleros</td><td class="ps">12</td><td class="when">Dom 8:00</td><td class="pub">—</td><td class="pc" data-j="pedro"><span class="box"></span></td><td class="pc" data-j="doctor"><span class="box"></span></td><td class="pc" data-j="hector"><span class="box"></span></td></tr>
+          <tr class="hot" data-l="Arsenal" data-v="Sor Juana"><td class="ps">5</td><td class="loc">Arsenal</td><td class="vsx">vs</td><td class="vis">Sor Juana<span class="star">★</span></td><td class="ps">1</td><td class="when">Dom 8:00</td><td class="pub">—</td><td class="pc" data-j="pedro"><span class="box"></span></td><td class="pc" data-j="doctor"><span class="box"></span></td><td class="pc" data-j="hector"><span class="box"></span></td></tr>
+          <tr data-l="Dep. Guerrero" data-v="Molinos"><td class="ps">10</td><td class="loc">Dep. Guerrero</td><td class="vsx">vs</td><td class="vis">Molinos</td><td class="ps">7</td><td class="when">Dom 8:00</td><td class="pub">—</td><td class="pc" data-j="pedro"><span class="box"></span></td><td class="pc" data-j="doctor"><span class="box"></span></td><td class="pc" data-j="hector"><span class="box"></span></td></tr>
+          <tr data-l="Real Victoria" data-v="Aferrados"><td class="ps">6</td><td class="loc">Real Victoria</td><td class="vsx">vs</td><td class="vis">Aferrados</td><td class="ps">15</td><td class="when">Dom 8:00</td><td class="pub">—</td><td class="pc" data-j="pedro"><span class="box"></span></td><td class="pc" data-j="doctor"><span class="box"></span></td><td class="pc" data-j="hector"><span class="box"></span></td></tr>
+          <tr data-l="Bad&#39;s" data-v="Halcones"><td class="ps">18</td><td class="loc">Bad&#39;s</td><td class="vsx">vs</td><td class="vis">Halcones</td><td class="ps">8</td><td class="when">Dom 10:00</td><td class="pub">—</td><td class="pc" data-j="pedro"><span class="box"></span></td><td class="pc" data-j="doctor"><span class="box"></span></td><td class="pc" data-j="hector"><span class="box"></span></td></tr>
+          <tr class="hot" data-l="Galaxi" data-v="Sabinal"><td class="ps">2</td><td class="loc">Galaxi</td><td class="vsx">vs</td><td class="vis">Sabinal<span class="star">★</span></td><td class="ps">9</td><td class="when">Dom 11:00</td><td class="pub">—</td><td class="pc" data-j="pedro"><span class="box"></span></td><td class="pc" data-j="doctor"><span class="box"></span></td><td class="pc" data-j="hector"><span class="box"></span></td></tr>
+          <tr data-l="Manchester" data-v="Ranger&#39;s"><td class="ps">17</td><td class="loc">Manchester</td><td class="vsx">vs</td><td class="vis">Ranger&#39;s</td><td class="ps">13</td><td class="when">Dom 12:00</td><td class="pub">—</td><td class="pc" data-j="pedro"><span class="box"></span></td><td class="pc" data-j="doctor"><span class="box"></span></td><td class="pc" data-j="hector"><span class="box"></span></td></tr>
+          <tr data-l="Tiburones" data-v="Pinochos"><td class="ps">16</td><td class="loc">Tiburones</td><td class="vsx">vs</td><td class="vis">Pinochos</td><td class="ps">14</td><td class="when">Dom 12:00</td><td class="pub">—</td><td class="pc" data-j="pedro"><span class="box"></span></td><td class="pc" data-j="doctor"><span class="box"></span></td><td class="pc" data-j="hector"><span class="box"></span></td></tr>
+          <tr class="hot" data-l="Liverpool" data-v="Juárez F.C."><td class="ps">11</td><td class="loc">Liverpool</td><td class="vsx">vs</td><td class="vis">Juárez F.C.<span class="star">★</span></td><td class="ps">3</td><td class="when">Dom 13:00</td><td class="pub">—</td><td class="pc" data-j="pedro"><span class="box"></span></td><td class="pc" data-j="doctor"><span class="box"></span></td><td class="pc" data-j="hector"><span class="box"></span></td></tr>
+        </tbody><tfoot><tr><td colspan="7" class="lbl">Puntos</td><td data-t="pedro">0</td><td data-t="doctor">0</td><td data-t="hector">0</td></tr></tfoot></table>
       </div>
-      <div class="source-note">★ Partidos a vigilar · Pos y Pts: tabla antes de la J-16</div>
+      <div class="source-note"><span id="qlive"><span class="live-dot"></span>Conectando…</span> · ★ Partidos a vigilar · Pos: tabla antes de la J-16</div>
     </section>
 
     <nav class="nav"><div class="keys">Navegación: <b>←</b> <b>→</b> · <b>Espacio</b> · <b>F</b> pantalla completa</div><div class="dots" id="dots"></div></nav>
@@ -412,6 +427,68 @@
     document.querySelectorAll('tbody tr, .stagger > *, .fgrid > *, .lower .vs-row, .chart > *, .notes > *').forEach((el) => {
       el.style.setProperty('--i', [...el.parentElement.children].indexOf(el))
     })
+  </script>
+  <script>
+    // Quiniela en vivo: voto del público y pronósticos de los conductores (lectura pública de Supabase, cada 8 s)
+    ;(() => {
+      const URL_ = 'https://lktfcveqjdsbqpaxzlez.supabase.co', KEY = 'sb_publishable_WhQSlElcJ18NE0gqSdqOnw_x8zbzW25', JORNADA = 'pfe-j16'
+      const H = { apikey: KEY }
+      const norm = (t) => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/gi, '').toLowerCase()
+      const letra = (a, b) => (a > b ? 'L' : a < b ? 'V' : 'E')
+      const ETQ = { L: 'Local', E: 'Empate', V: 'Visita' }
+      const get = (path) => fetch(URL_ + path, { headers: H }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json() })
+      const filas = [...document.querySelectorAll('.qn tbody tr')]
+      const estado = document.getElementById('qlive')
+      async function cargar() {
+        const [pa, pr, ci] = await Promise.all([
+          get('/rest/v1/partidos?select=*&jornada_id=eq.' + JORNADA),
+          get('/rest/v1/pronosticos?select=*'),
+          fetch(URL_ + '/rest/v1/rpc/publico_cintillo', { method: 'POST', headers: { ...H, 'Content-Type': 'application/json' }, body: '{}' }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json() }),
+        ])
+        const porClave = new Map(pa.map((p) => [norm(p.local) + '|' + norm(p.visitante), p]))
+        const conteos = new Map(((ci && ci.partidos) || []).map((p) => [p.id, p.conteo]))
+        const prono = new Map(pr.map((x) => [x.partido_id + ':' + x.jugador_id, x]))
+        const total = { pedro: 0, doctor: 0, hector: 0 }
+        for (const tr of filas) {
+          const p = porClave.get(norm(tr.dataset.l) + '|' + norm(tr.dataset.v))
+          if (!p) continue
+          const final = p.goles_local != null && p.goles_visitante != null
+          const cuando = tr.querySelector('.when')
+          if (!cuando.dataset.hora) cuando.dataset.hora = cuando.textContent
+          cuando.classList.toggle('fin', final)
+          cuando.textContent = final ? 'Final ' + p.goles_local + '–' + p.goles_visitante : cuando.dataset.hora
+          const c = conteos.get(p.id) || { L: 0, E: 0, V: 0 }
+          const n = c.L + c.E + c.V
+          const pub = tr.querySelector('.pub')
+          if (!n) pub.textContent = '—'
+          else {
+            const pc = (x) => Math.round((x * 100) / n)
+            const mx = Math.max(c.L, c.E, c.V)
+            pub.innerHTML = ['L', 'E', 'V'].map((k) => '<b class="' + (c[k] === mx ? 'top' : '') + '">' + pc(c[k]) + '</b>').join('<i>·</i>') + '<small>L · E · V — ' + n + ' votos</small>'
+          }
+          for (const td of tr.querySelectorAll('.pc')) {
+            const x = prono.get(p.id + ':' + td.dataset.j)
+            const tieneMarcador = x && x.goles_local != null && x.goles_visitante != null
+            if (!x || (!tieneMarcador && !x.resultado)) { td.innerHTML = '<span class="box"></span>'; continue }
+            const res = tieneMarcador ? letra(x.goles_local, x.goles_visitante) : x.resultado
+            let cls = '', extra = ''
+            if (final) {
+              const acierto = res === letra(p.goles_local, p.goles_visitante)
+              const exacto = tieneMarcador && x.goles_local === p.goles_local && x.goles_visitante === p.goles_visitante
+              cls = exacto ? 'ex' : acierto ? 'ac' : 'fa'
+              const pts = (acierto ? 1 : 0) + (exacto ? 2 : 0)
+              total[td.dataset.j] += pts
+              extra = '<small>+' + pts + '</small>'
+            }
+            td.innerHTML = '<span class="pr ' + cls + '">' + (tieneMarcador ? x.goles_local + '–' + x.goles_visitante : ETQ[res]) + extra + '</span>'
+          }
+        }
+        for (const k of Object.keys(total)) document.querySelector('.qn tfoot [data-t="' + k + '"]').textContent = total[k]
+        estado.innerHTML = '<span class="live-dot on"></span>En vivo · ' + new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit', second: '2-digit' })
+      }
+      const ciclo = () => cargar().catch(() => { estado.innerHTML = '<span class="live-dot"></span>Sin conexión, reintentando' })
+      ciclo(); setInterval(() => { if (!document.hidden) ciclo() }, 8000)
+    })()
   </script>
   <script src="../52/logos.js"></script>
   <script src="../52/deck.js"></script>
