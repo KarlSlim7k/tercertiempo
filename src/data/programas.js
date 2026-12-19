@@ -389,7 +389,7 @@ export const PROGRAMAS = [
     decks: {
       horarios: 'programas/85/horarios.html',
       resultados: null,
-      analisis: null,
+      analisis: 'programas/85/analisis.html',
     },
   },
 ]
