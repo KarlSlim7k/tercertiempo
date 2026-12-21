@@ -392,6 +392,16 @@ export const PROGRAMAS = [
       analisis: 'programas/85/analisis.html',
     },
   },
+  {
+    numero: 86,
+    titulo: 'Programa 86',
+    liga: 'Primera Fuerza Especial J-16 · Sabinal vence a Galaxi, Sor Juana más líder y Juárez arriba · Primera A J-1 · Tabla · Rol Veteranos J-11 · ¿Regresa Don Elmer o entra Wensis?',
+    decks: {
+      horarios: null,
+      resultados: 'programas/86/resultados.html',
+      analisis: null,
+    },
+  },
 ]
 
 export function ultimoPrograma() {
