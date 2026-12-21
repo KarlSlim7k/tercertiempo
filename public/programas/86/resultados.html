@@ -165,13 +165,58 @@
     .slide.active .schedule tbody tr{animation:rise .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 110ms + 180ms)}
     .results.cmp5 td{padding-top:9px;padding-bottom:9px;font-size:26px}
     .results.cmp5 td.score{font-size:34px}
+
+    .qn{width:100%;border-collapse:collapse;table-layout:fixed}
+    .qn th{font:600 15px/1 "Oswald",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);padding:8px 4px;border-bottom:2px solid rgba(230,181,74,.48);text-align:center}
+    .qn th.pl{line-height:1.1}
+    .qn th.pl small{display:block;font:700 19px/1 "Oswald",sans-serif;letter-spacing:.06em;color:var(--cream);margin-top:4px}
+    .qn th.pl.first small{color:var(--gold)}
+    .qn td{padding:4px 4px;border-bottom:1px solid var(--line-soft);font:700 24px/1 "Oswald",sans-serif;text-transform:uppercase;text-align:center;letter-spacing:.02em}
+    .qn tr:last-child td{border-bottom:0}
+    .qn .ps{color:var(--dimmer);font-size:19px}
+    .qn .loc{text-align:right}.qn .vis{text-align:left}
+    .qn .pt{color:var(--gold);font-size:21px}
+    .qn .vsx{color:var(--dimmer);font-size:16px}
+    .qn .when{font-size:19px;color:var(--dim);letter-spacing:.04em}
+    .qn .box{display:block;height:28px;margin:0 auto;width:92px;border:2px dashed rgba(230,181,74,.45);border-radius:8px;background:rgba(255,255,255,.03)}
+    .qn tr.hot td{background:rgba(230,181,74,.1)}
+    .qn tr.hot td:first-child{box-shadow:inset 5px 0 0 var(--rose)}
+    .podium{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:end;flex:1;min-height:0}
+    .pod{border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,var(--panel-2),var(--panel));padding:14px 20px;text-align:center;display:flex;flex-direction:column;justify-content:center;min-height:var(--mh)}
+    .pod.first{border-color:var(--gold);box-shadow:0 8px 36px rgba(230,181,74,.22)}
+    .pod .rk{font:700 18px/1 "Oswald",sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+    .pod .pn{font:700 38px/1.1 "Oswald",sans-serif;text-transform:uppercase;margin:6px 0}
+    .pod .pp{font:700 78px/1 "Oswald",sans-serif;color:var(--gold)}
+    .pod .pp small{font-size:26px;color:var(--dim);margin-left:6px;letter-spacing:.1em}
+    .pod .pd{font:600 19px/1.3 "Oswald",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-top:8px}
+    .slide.active .pod .bar{animation:growY 1s cubic-bezier(.2,.8,.2,1) .5s both}
+    .slide.active .pod{animation:rise .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 130ms + 200ms)}
+    .qn .pub{font-size:18px;letter-spacing:.02em;white-space:nowrap}
+    .qn .pub b{font-weight:700}.qn .pub b.top{color:var(--gold)}.qn .pub b:not(.top){color:var(--dim)}
+    .qn .pub i{font-style:normal;color:var(--dimmer);padding:0 3px}
+    .qn .pub small{display:block;font:600 12px/1 "Oswald",sans-serif;letter-spacing:.1em;color:var(--dimmer);margin-top:3px}
+    .qn .pc .pr{display:block;margin:0 auto;width:92px;padding:5px 0;border-radius:8px;font-size:20px;line-height:1;border:2px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:var(--cream)}
+    .qn .pc .pr small{font:600 11px/1 "Oswald",sans-serif;letter-spacing:.1em;color:inherit;opacity:.85;display:block;margin-top:2px}
+    .qn .pc .pr.ex{border-color:rgba(95,210,139,.7);background:rgba(95,210,139,.2);color:var(--green)}
+    .qn .pc .pr.ac{border-color:rgba(230,181,74,.7);background:rgba(230,181,74,.18);color:var(--gold)}
+    .qn .pc .pr.fa{border-color:rgba(255,118,118,.45);background:rgba(255,118,118,.1);color:var(--dimmer)}
+    .qn .when.fin{color:var(--green);font-size:20px}
+    .qn tfoot td{border-top:2px solid rgba(230,181,74,.48);border-bottom:0;font-size:20px;color:var(--gold);padding-top:8px}
+    .qn tfoot td.lbl{text-align:right;color:var(--dim);letter-spacing:.12em}
+    .live-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--dimmer);margin-right:6px}.live-dot.on{background:var(--green)}
+    .qn .pc .pr small{display:inline;margin-left:5px}
+    .qn td.fin{color:var(--green);font-size:20px}
+    .pod .pn{font-size:44px}
+    .pod .pd{font-size:21px}
+    .pod .pp{font-size:92px}
+    .podium{align-items:stretch}
   </style>
 </head>
 <body>
   <main class="stage" id="stage">
     <header class="topbar">
       <div class="brand"><div class="logo-box crea-logo"><img data-logo="crea" alt="CREA Contenidos"></div><div><div class="kicker">Programa 86</div><div class="title">Resultados de la Jornada 16</div><div class="sub">Primera Fuerza Especial J-16 · Primera A J-1 · Tabla · Veteranos J-11</div></div></div>
-      <div class="top-right"><div class="counter" id="counter">1 / 10</div><div class="logo-box tt-logo"><img data-logo="tercer" alt="Tercer Tiempo"></div></div>
+      <div class="top-right"><div class="counter" id="counter">1 / 12</div><div class="logo-box tt-logo"><img data-logo="tercer" alt="Tercer Tiempo"></div></div>
     </header>
 
     <section class="slide active" data-slide="0">
@@ -302,6 +347,34 @@
       </tbody></table></div>
     </section>
 
+    <section class="slide" data-slide="quiniela">
+      <div class="eyebrow">Quiniela · Primera Fuerza Especial</div><h2 class="slide-title">QUINIELA · RESULTADOS J-16</h2><p class="slide-sub">1 punto por acertar el resultado y +2 por el marcador exacto. Se actualiza sola.</p>
+      <div class="table-wrap" style="padding:4px 18px">
+        <table class="qn"><thead><tr><th style="width:17%;text-align:right">Local</th><th style="width:4%"></th><th style="width:17%;text-align:left">Visitante</th><th style="width:11%">Final</th><th style="width:15%">Público</th><th style="width:12%">Pedro</th><th style="width:12%">Gabriel</th><th style="width:12%">Héctor</th></tr></thead><tbody>
+          <tr data-l="Red Bull&#39;s" data-v="Micheleros"><td class="loc">Red Bull&#39;s</td><td class="vsx">vs</td><td class="vis">Micheleros</td><td class="when fin">—</td><td class="pub">—</td><td class="pc" data-j="pedro"><span class="box"></span></td><td class="pc" data-j="doctor"><span class="box"></span></td><td class="pc" data-j="hector"><span class="box"></span></td></tr>
+          <tr data-l="Arsenal" data-v="Sor Juana"><td class="loc">Arsenal</td><td class="vsx">vs</td><td class="vis">Sor Juana</td><td class="when fin">—</td><td class="pub">—</td><td class="pc" data-j="pedro"><span class="box"></span></td><td class="pc" data-j="doctor"><span class="box"></span></td><td class="pc" data-j="hector"><span class="box"></span></td></tr>
+          <tr data-l="Dep. Guerrero" data-v="Molinos"><td class="loc">Dep. Guerrero</td><td class="vsx">vs</td><td class="vis">Molinos</td><td class="when fin">—</td><td class="pub">—</td><td class="pc" data-j="pedro"><span class="box"></span></td><td class="pc" data-j="doctor"><span class="box"></span></td><td class="pc" data-j="hector"><span class="box"></span></td></tr>
+          <tr data-l="Real Victoria" data-v="Aferrados"><td class="loc">Real Victoria</td><td class="vsx">vs</td><td class="vis">Aferrados</td><td class="when fin">—</td><td class="pub">—</td><td class="pc" data-j="pedro"><span class="box"></span></td><td class="pc" data-j="doctor"><span class="box"></span></td><td class="pc" data-j="hector"><span class="box"></span></td></tr>
+          <tr data-l="Bad&#39;s" data-v="Halcones"><td class="loc">Bad&#39;s</td><td class="vsx">vs</td><td class="vis">Halcones</td><td class="when fin">—</td><td class="pub">—</td><td class="pc" data-j="pedro"><span class="box"></span></td><td class="pc" data-j="doctor"><span class="box"></span></td><td class="pc" data-j="hector"><span class="box"></span></td></tr>
+          <tr data-l="Galaxi" data-v="Sabinal"><td class="loc">Galaxi</td><td class="vsx">vs</td><td class="vis">Sabinal</td><td class="when fin">—</td><td class="pub">—</td><td class="pc" data-j="pedro"><span class="box"></span></td><td class="pc" data-j="doctor"><span class="box"></span></td><td class="pc" data-j="hector"><span class="box"></span></td></tr>
+          <tr data-l="Manchester" data-v="Ranger&#39;s"><td class="loc">Manchester</td><td class="vsx">vs</td><td class="vis">Ranger&#39;s</td><td class="when fin">—</td><td class="pub">—</td><td class="pc" data-j="pedro"><span class="box"></span></td><td class="pc" data-j="doctor"><span class="box"></span></td><td class="pc" data-j="hector"><span class="box"></span></td></tr>
+          <tr data-l="Tiburones" data-v="Pinochos"><td class="loc">Tiburones</td><td class="vsx">vs</td><td class="vis">Pinochos</td><td class="when fin">—</td><td class="pub">—</td><td class="pc" data-j="pedro"><span class="box"></span></td><td class="pc" data-j="doctor"><span class="box"></span></td><td class="pc" data-j="hector"><span class="box"></span></td></tr>
+          <tr data-l="Liverpool" data-v="Juárez F.C."><td class="loc">Liverpool</td><td class="vsx">vs</td><td class="vis">Juárez F.C.</td><td class="when fin">—</td><td class="pub">—</td><td class="pc" data-j="pedro"><span class="box"></span></td><td class="pc" data-j="doctor"><span class="box"></span></td><td class="pc" data-j="hector"><span class="box"></span></td></tr>
+        </tbody><tfoot><tr><td colspan="5" class="lbl">Puntos</td><td data-t="pedro">0</td><td data-t="doctor">0</td><td data-t="hector">0</td></tr></tfoot></table>
+      </div>
+      <div class="source-note"><span id="qlive"><span class="live-dot"></span>Conectando…</span> · Verde: marcador exacto · Dorado: acertó el resultado</div>
+    </section>
+
+    <section class="slide" data-slide="quiniela-ranking">
+      <div class="eyebrow">Quiniela · Primera Fuerza Especial</div><h2 class="slide-title">GANADOR DE LA QUINIELA</h2><p class="slide-sub">Puntos de los conductores en la Jornada 16.</p>
+      <div class="podium" id="podio">
+        <div class="pod" data-j="pedro"><div class="rk">—</div><div class="pn">Pedro</div><div class="pp">0<small>PTS</small></div><div class="pd">Esperando resultados</div></div>
+        <div class="pod" data-j="doctor"><div class="rk">—</div><div class="pn">Gabriel</div><div class="pp">0<small>PTS</small></div><div class="pd">Esperando resultados</div></div>
+        <div class="pod" data-j="hector"><div class="rk">—</div><div class="pn">Héctor</div><div class="pp">0<small>PTS</small></div><div class="pd">Esperando resultados</div></div>
+      </div>
+      <div class="source-note">1 punto por resultado · +2 por marcador exacto</div>
+    </section>
+
     <nav class="nav"><div class="keys">Navegación: <b>←</b> <b>→</b> · <b>Espacio</b> · <b>F</b> pantalla completa</div><div class="dots" id="dots"></div></nav>
   </main>
   <div class="mobile-nav"><button id="prevBtn" type="button">‹ Anterior</button><button id="nextBtn" type="button">Siguiente ›</button></div>
@@ -310,6 +383,78 @@
     document.querySelectorAll('tbody tr, .stagger > *').forEach((el) => {
       el.style.setProperty('--i', [...el.parentElement.children].indexOf(el))
     })
+  </script>
+  <script>
+    // Quiniela en vivo: voto del público y pronósticos de los conductores (lectura pública de Supabase, cada 8 s)
+    ;(() => {
+      const URL_ = 'https://lktfcveqjdsbqpaxzlez.supabase.co', KEY = 'sb_publishable_WhQSlElcJ18NE0gqSdqOnw_x8zbzW25', JORNADA = 'pfe-j16'
+      const H = { apikey: KEY }
+      const norm = (t) => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/gi, '').toLowerCase()
+      const letra = (a, b) => (a > b ? 'L' : a < b ? 'V' : 'E')
+      const ETQ = { L: 'Local', E: 'Empate', V: 'Visita' }
+      const get = (path) => fetch(URL_ + path, { headers: H }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json() })
+      const filas = [...document.querySelectorAll('.qn tbody tr')]
+      const estado = document.getElementById('qlive')
+      async function cargar() {
+        const [pa, pr, ci] = await Promise.all([
+          get('/rest/v1/partidos?select=*&jornada_id=eq.' + JORNADA),
+          get('/rest/v1/pronosticos?select=*'),
+          fetch(URL_ + '/rest/v1/rpc/publico_cintillo', { method: 'POST', headers: { ...H, 'Content-Type': 'application/json' }, body: '{}' }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json() }),
+        ])
+        const porClave = new Map(pa.map((p) => [norm(p.local) + '|' + norm(p.visitante), p]))
+        const conteos = new Map(((ci && ci.partidos) || []).map((p) => [p.id, p.conteo]))
+        const prono = new Map(pr.map((x) => [x.partido_id + ':' + x.jugador_id, x]))
+        const total = { pedro: 0, doctor: 0, hector: 0 }
+        for (const tr of filas) {
+          const p = porClave.get(norm(tr.dataset.l) + '|' + norm(tr.dataset.v))
+          if (!p) continue
+          const final = p.goles_local != null && p.goles_visitante != null
+          const cuando = tr.querySelector('.when')
+          cuando.textContent = final ? p.goles_local + '–' + p.goles_visitante : '—'
+          const c = conteos.get(p.id) || { L: 0, E: 0, V: 0 }
+          const n = c.L + c.E + c.V
+          const pub = tr.querySelector('.pub')
+          if (!n) pub.textContent = '—'
+          else {
+            const pc = (x) => Math.round((x * 100) / n)
+            const mx = Math.max(c.L, c.E, c.V)
+            pub.innerHTML = ['L', 'E', 'V'].map((k) => '<b class="' + (c[k] === mx ? 'top' : '') + '">' + pc(c[k]) + '</b>').join('<i>·</i>') + '<small>L · E · V — ' + n + ' votos</small>'
+          }
+          for (const td of tr.querySelectorAll('.pc')) {
+            const x = prono.get(p.id + ':' + td.dataset.j)
+            const tieneMarcador = x && x.goles_local != null && x.goles_visitante != null
+            if (!x || (!tieneMarcador && !x.resultado)) { td.innerHTML = '<span class="box"></span>'; continue }
+            const res = tieneMarcador ? letra(x.goles_local, x.goles_visitante) : x.resultado
+            let cls = '', extra = ''
+            if (final) {
+              const acierto = res === letra(p.goles_local, p.goles_visitante)
+              const exacto = tieneMarcador && x.goles_local === p.goles_local && x.goles_visitante === p.goles_visitante
+              cls = exacto ? 'ex' : acierto ? 'ac' : 'fa'
+              const pts = (acierto ? 1 : 0) + (exacto ? 2 : 0)
+              total[td.dataset.j] += pts
+              extra = '<small>+' + pts + '</small>'
+            }
+            td.innerHTML = '<span class="pr ' + cls + '">' + (tieneMarcador ? x.goles_local + '–' + x.goles_visitante : ETQ[res]) + extra + '</span>'
+          }
+        }
+        for (const k of Object.keys(total)) document.querySelector('.qn tfoot [data-t="' + k + '"]').textContent = total[k]
+        const podio = document.getElementById('podio')
+        const pods = [...podio.children].sort((a, b) => total[b.dataset.j] - total[a.dataset.j])
+        const max = total[pods[0].dataset.j]
+        pods.forEach((el, i) => {
+          const t = total[el.dataset.j]
+          const lider = max > 0 && t === max
+          el.classList.toggle('first', lider)
+          el.querySelector('.rk').textContent = max === 0 ? '—' : lider ? (pods.filter((x) => total[x.dataset.j] === max).length > 1 ? 'Empate al frente' : 'Ganador') : i + 1 + '.º lugar'
+          el.querySelector('.pp').innerHTML = t + '<small>PTS</small>'
+          el.querySelector('.pd').textContent = max === 0 ? 'Esperando resultados' : lider ? 'Gana la quiniela' : max - t + ' pt' + (max - t === 1 ? '' : 's') + ' del primero'
+          podio.appendChild(el)
+        })
+        estado.innerHTML = '<span class="live-dot on"></span>En vivo · ' + new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit', second: '2-digit' })
+      }
+      const ciclo = () => cargar().catch(() => { estado.innerHTML = '<span class="live-dot"></span>Sin conexión, reintentando' })
+      ciclo(); setInterval(() => { if (!document.hidden) ciclo() }, 8000)
+    })()
   </script>
   <script src="../52/logos.js"></script>
   <script src="../52/deck.js"></script>
