@@ -402,6 +402,16 @@ export const PROGRAMAS = [
       analisis: null,
     },
   },
+  {
+    numero: 87,
+    titulo: 'Programa 87',
+    liga: 'Último programa del año · Sabinal remonta a Real Victoria, Juárez empata con Pinochos · Piso parejo y estadísticas · Primera A J-2 · Don Elmer y su Carrilla',
+    decks: {
+      horarios: null,
+      resultados: 'programas/87/resultados.html',
+      analisis: 'programas/87/analisis.html',
+    },
+  },
 ]
 
 export function ultimoPrograma() {

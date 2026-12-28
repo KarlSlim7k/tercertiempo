@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Programa 87 de Tercer Tiempo, último programa del año: Sabinal remonta 3–2 a Real Victoria, Juárez F.C. empata 1–1 con Pinochos, Tiburones 3–3 Ranger's, tabla con piso parejo y resultados de la Jornada 2 de la Primera Fuerza A.">
+  <title>Programa 87 · Resultados y Piso Parejo · Tercer Tiempo</title>
+  <link rel="icon" href="../../favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../52/deck.css">
+  <style>
+    :root{--sky:#7cc4ff}
+    .two{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-content:start}
+    .standings{width:100%;border-collapse:collapse;table-layout:fixed}
+    .standings th{font:600 12px/1 "Oswald",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);padding:9px 10px;border-bottom:2px solid rgba(230,181,74,.48)}
+    .standings td{padding:8px 10px;border-bottom:1px solid var(--line-soft);font:700 19px/1.05 "Oswald",sans-serif;text-transform:uppercase}
+    .standings tr:last-child td{border-bottom:0}
+    .standings .pos{width:12%;text-align:center;color:var(--gold)}
+    .standings .team{width:46%}
+    .standings .num{width:14%;text-align:center}
+    .standings .pts{color:var(--gold);font-size:21px}
+    .standings .lead td{color:var(--gold)}
+    .standings tr.mov-up td{background:rgba(95,210,139,.08)}
+    .standings tr.cut td{border-bottom:2px dashed rgba(230,181,74,.48)}
+    .badge-up{display:inline-block;margin-left:7px;padding:2px 6px;border-radius:4px;background:rgba(95,210,139,.2);color:var(--green);font:700 12px/1 "Oswald",sans-serif;letter-spacing:.08em;vertical-align:middle}
+    .badge-dn{display:inline-block;margin-left:7px;padding:2px 6px;border-radius:4px;background:rgba(255,133,133,.16);color:var(--rose);font:700 12px/1 "Oswald",sans-serif;letter-spacing:.08em;vertical-align:middle}
+    .ast{color:var(--rose);margin-left:3px}
+
+    .note-box{margin-top:16px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(180deg,var(--panel-2),var(--panel));padding:16px 24px}
+    .note-box .lbl{font:600 12px/1 "Oswald",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+    .note-box .val{font-size:19px;line-height:1.4;color:var(--dim)}
+    .source-note{font:600 14px/1.3 "Oswald",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);text-align:right;margin-top:11px}
+
+    .cards{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-content:start}
+    .card{border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,var(--panel-2),var(--panel));padding:18px 20px;box-shadow:0 5px 28px rgba(0,0,0,.22)}
+    .card h3{font:600 14px/1 "Oswald",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+    .big-score{font:700 56px/1 "Oswald",sans-serif;color:var(--gold);letter-spacing:.04em}
+    .big-name{font:700 28px/1.1 "Oswald",sans-serif;text-transform:uppercase;margin-top:8px}
+    .card p{font-size:17px;line-height:1.4;color:var(--dim);margin-top:8px}
+
+    .champ-banner{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px 44px;border:2px solid var(--gold);border-radius:16px;background:linear-gradient(180deg,var(--panel-2),var(--panel));box-shadow:0 8px 36px rgba(230,181,74,.2)}
+    .champ-kicker{font:700 16px/1 "Oswald",sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+    .champ-title{font:700 64px/1.02 "Oswald",sans-serif;text-transform:uppercase;color:var(--cream);letter-spacing:.04em}
+    .champ-title span{color:var(--gold)}
+    .champ-sub{font:600 22px/1.35 "Inter",sans-serif;color:var(--gold);margin-top:16px;max-width:780px}
+    .champ-desc{font-size:19px;line-height:1.5;color:var(--dim);margin-top:14px;max-width:760px}
+
+    /* Marcador grande */
+    .bomb{flex:1;min-height:0;display:grid;grid-template-columns:1fr auto 1fr;gap:22px;align-items:stretch}
+    .side{display:flex;flex-direction:column;justify-content:center;text-align:center;border:1px solid var(--line);border-top:6px solid var(--line);border-radius:16px;background:linear-gradient(180deg,var(--panel-2),var(--panel));padding:20px}
+    .side.win{border-color:var(--gold);box-shadow:0 8px 36px rgba(230,181,74,.22)}
+    .side.draw-s{border-top-color:var(--amber)}
+    .side .role{font:700 15px/1 "Oswald",sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--dim)}
+    .side .nm{font:700 54px/1.05 "Oswald",sans-serif;text-transform:uppercase;margin:12px 0}
+    .side.win .nm{color:var(--gold)}
+    .side .was{font:600 20px/1.45 "Oswald",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+    .side .was b{display:block;color:var(--cream);font-size:28px}
+    .side .was .up{color:var(--green)}
+    .sc{display:flex;align-items:center;font:700 124px/1 "Oswald",sans-serif;color:var(--gold);white-space:nowrap}
+    .sc.draw-sc{color:var(--amber)}
+
+    .results td{font-size:28px;padding-top:14px;padding-bottom:14px}
+    .results td.score{font-size:36px}
+    .results.cmp5 td{padding-top:10px;padding-bottom:10px;font-size:26px}
+    .results.cmp5 td.score{font-size:34px}
+    .results tr.hot td{background:rgba(230,181,74,.1)}
+    .results tr.hot td:first-child{box-shadow:inset 5px 0 0 var(--rose)}
+    .results tr.hot .local{color:var(--cream)}
+    .slide-sub{font-size:19px}
+    .cover h1{font-size:72px}
+
+    /* Animaciones */
+    @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+    @keyframes pop{0%{opacity:0;transform:scale(.6)}70%{transform:scale(1.06)}100%{opacity:1;transform:scale(1)}}
+    .slide.active .eyebrow,.slide.active .slide-title,.slide.active .slide-sub{animation:rise .5s ease both}
+    .slide.active .slide-sub{animation-delay:.08s}
+    .slide.active tbody tr{animation:rise .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 70ms + 140ms)}
+    .slide.active .stagger > *{animation:rise .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 110ms + 220ms)}
+    .slide.active .big-score{animation:pop .6s ease .3s both}
+    .slide.active .sc{animation:pop .7s ease .35s both}
+    .slide.active .champ-banner{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+    .slide.active .cover-kicker,.slide.active .cover h1,.slide.active .cover-copy,.slide.active .rule{animation:rise .6s ease both}
+    .slide.active .cover h1{animation-delay:.15s}
+    .slide.active .cover-copy{animation-delay:.35s}
+    .slide.active .cover-item{animation:rise .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 120ms + 300ms)}
+  </style>
+</head>
+<body>
+  <main class="stage" id="stage">
+    <header class="topbar">
+      <div class="brand"><div class="logo-box crea-logo"><img data-logo="crea" alt="CREA Contenidos"></div><div><div class="kicker">Programa 87</div><div class="title">Último Programa del Año · Piso Parejo</div><div class="sub">Pendientes Primera Especial · Tabla actualizada · Primera A J-2 · Don Elmer</div></div></div>
+      <div class="top-right"><div class="counter" id="counter">1 / 9</div><div class="logo-box tt-logo"><img data-logo="tercer" alt="Tercer Tiempo"></div></div>
+    </header>
+
+    <section class="slide active" data-slide="0">
+      <div class="cover">
+        <div class="cover-inner"><div class="cover-kicker">Tercer Tiempo · Programa 87 · Lunes 28 de diciembre · 8:00 p.m.</div><h1>ÚLTIMO DEL AÑO<br><span>PISO PAREJO</span></h1></div>
+        <div class="rule"></div><p class="cover-copy">El Sabinal está intratable: viene de atrás y le gana a Real Victoria. Juárez deja ir una excelente oportunidad de asegurar el segundo lugar al empatar con Pinochos. Piso parejo para todos, goleadas en la Primera A y Don Elmer con su Carrilla.</p>
+        <div class="cover-grid stagger"><div class="cover-item"><b>01</b>Primera Especial · Pendientes resueltos</div><div class="cover-item"><b>02</b>Tabla de posiciones · Piso parejo</div><div class="cover-item"><b>03</b>Primera Fuerza A · Jornada 2</div><div class="cover-item"><b>04</b>Don Elmer y su Carrilla · Cierre 2026</div></div>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="sabinal">
+      <div class="eyebrow">Primera Fuerza Especial · Partido pendiente · La figura</div><h2 class="slide-title">¡SABINAL ESTÁ INTRATABLE!</h2><p class="slide-sub">Viene de atrás, derrota a Real Victoria y se mete hasta el sexto lugar de la tabla.</p>
+      <div class="bomb stagger">
+        <div class="side win"><div class="role">Local · Ganador</div><div class="nm">Sabinal</div><div class="was">Subió del 8.º al<b class="up">6.º · 27 pts</b></div></div>
+        <div class="sc">3 – 2</div>
+        <div class="side"><div class="role">Visitante</div><div class="nm">Real Victoria</div><div class="was">Se mantiene en<b>5.º · 28 pts</b></div></div>
+      </div>
+      <div class="note-box"><div class="lbl">Racha imparable</div><div class="val">Sabinal liga seis victorias seguidas (18 de 18 puntos). Tras ganarle de visita a Galaxi (0–1), ahora remonta ante Real Victoria y queda a solo un punto del quinto lugar.</div></div>
+    </section>
+
+    <section class="slide" data-slide="juarez">
+      <div class="eyebrow">Primera Fuerza Especial · Partido pendiente</div><h2 class="slide-title">JUÁREZ DEJA IR DOS PUNTOS</h2><p class="slide-sub">Empata con Pinochos y desperdicia la oportunidad de afianzar el segundo lugar.</p>
+      <div class="bomb stagger">
+        <div class="side draw-s"><div class="role">Local</div><div class="nm">Pinochos</div><div class="was">Sigue en 14.º<b>16 pts · −13 DG</b></div></div>
+        <div class="sc draw-sc">1 – 1</div>
+        <div class="side draw-s"><div class="role">Visitante</div><div class="nm">Juárez F.C.</div><div class="was">Sigue en 2.º<b>32 pts · +12 DG</b></div></div>
+      </div>
+      <div class="note-box"><div class="lbl">La oportunidad que se escapó</div><div class="val">Con el triunfo llegaba a 34 puntos y le sacaba 4 a Red Bull&#39;s. Con el empate queda en 32: apenas 2 arriba de Red Bull&#39;s (30) y 3 sobre Galaxi (29).</div></div>
+    </section>
+
+    <section class="slide" data-slide="pendientes">
+      <div class="eyebrow">Primera Fuerza Especial · Pendientes resueltos</div><h2 class="slide-title">RESULTADOS · PRIMERA ESPECIAL</h2><p class="slide-sub">Se jugaron los tres duelos pendientes: 13 goles y cierre de año con piso parejo.</p>
+      <div class="table-wrap"><table class="results"><thead><tr><th>Local</th><th>Marcador</th><th>Visitante</th></tr></thead><tbody>
+        <tr class="draw"><td class="local">Pinochos</td><td class="score">1 – 1</td><td class="visitor">Juárez F.C.</td></tr>
+        <tr class="hot"><td class="local">Sabinal</td><td class="score">3 – 2</td><td class="visitor">Real Victoria</td></tr>
+        <tr class="draw"><td class="local">Tiburones</td><td class="score">3 – 3</td><td class="visitor">Ranger&#39;s</td></tr>
+      </tbody></table></div>
+      <div class="note-box"><div class="lbl">Empate de seis goles en la zona baja</div><div class="val">Tiburones y Ranger&#39;s reparten puntos tras un 3–3 vibrante. Tiburones llega a 11 unidades y rebasa a Aferrados (10) en el 15.º lugar; Ranger&#39;s llega a 17 en el 13.º.</div></div>
+    </section>
+
+    <section class="slide" data-slide="tabla">
+      <div class="eyebrow">Primera Fuerza Especial · Cierre de año 2026</div><h2 class="slide-title">TABLA DE POSICIONES · PISO PAREJO</h2><p class="slide-sub">Clasificación actualizada tras disputarse los tres partidos pendientes.</p>
+      <div class="two">
+        <div class="table-wrap"><table class="standings"><thead><tr><th class="pos">Pos</th><th>Equipo</th><th class="num">PJ</th><th class="num">Pts</th><th class="num">DG</th></tr></thead><tbody>
+          <tr class="lead"><td class="pos">1</td><td class="team">Sor Juana</td><td class="num">15</td><td class="num pts">38</td><td class="num">+32</td></tr>
+          <tr><td class="pos">2</td><td class="team">Juárez F.C.</td><td class="num">15</td><td class="num pts">32</td><td class="num">+12</td></tr>
+          <tr><td class="pos">3</td><td class="team">Red Bull&#39;s</td><td class="num">15</td><td class="num pts">30</td><td class="num">+19</td></tr>
+          <tr><td class="pos">4</td><td class="team">Galaxi</td><td class="num">15</td><td class="num pts">29</td><td class="num">+14</td></tr>
+          <tr><td class="pos">5</td><td class="team">Real Victoria</td><td class="num">15</td><td class="num pts">28</td><td class="num">+17</td></tr>
+          <tr class="mov-up"><td class="pos">6</td><td class="team">Sabinal<span class="badge-up">▲2</span></td><td class="num">15</td><td class="num pts">27</td><td class="num">+5</td></tr>
+          <tr><td class="pos">7</td><td class="team">Arsenal<span class="badge-dn">▼1</span></td><td class="num">15</td><td class="num pts">26</td><td class="num">+4</td></tr>
+          <tr class="cut"><td class="pos">8</td><td class="team">Halcones<span class="badge-dn">▼1</span></td><td class="num">15</td><td class="num pts">25</td><td class="num">+9</td></tr>
+          <tr><td class="pos">9</td><td class="team">Dep. Guerrero</td><td class="num">15</td><td class="num pts">23</td><td class="num">+9</td></tr>
+        </tbody></table></div>
+        <div class="table-wrap"><table class="standings"><thead><tr><th class="pos">Pos</th><th>Equipo</th><th class="num">PJ</th><th class="num">Pts</th><th class="num">DG</th></tr></thead><tbody>
+          <tr><td class="pos">10</td><td class="team">Molinos</td><td class="num">15</td><td class="num pts">23</td><td class="num">−5</td></tr>
+          <tr><td class="pos">11</td><td class="team">Liverpool</td><td class="num">15</td><td class="num pts">20</td><td class="num">−2</td></tr>
+          <tr><td class="pos">12</td><td class="team">Micheleros</td><td class="num">15</td><td class="num pts">18</td><td class="num">−9</td></tr>
+          <tr><td class="pos">13</td><td class="team">Ranger&#39;s</td><td class="num">15</td><td class="num pts">17</td><td class="num">+8</td></tr>
+          <tr><td class="pos">14</td><td class="team">Pinochos</td><td class="num">15</td><td class="num pts">16</td><td class="num">−13</td></tr>
+          <tr class="mov-up"><td class="pos">15</td><td class="team">Tiburones<span class="badge-up">▲1</span></td><td class="num">15</td><td class="num pts">11</td><td class="num">−15</td></tr>
+          <tr><td class="pos">16</td><td class="team">Aferrados<span class="badge-dn">▼1</span></td><td class="num">15</td><td class="num pts">10</td><td class="num">−15</td></tr>
+          <tr><td class="pos">17</td><td class="team">Manchester</td><td class="num">15</td><td class="num pts">6</td><td class="num">−38</td></tr>
+          <tr><td class="pos">18</td><td class="team">Bad&#39;s<span class="ast">*</span></td><td class="num">14</td><td class="num pts">4</td><td class="num">−32</td></tr>
+        </tbody></table></div>
+      </div>
+      <div class="source-note">Línea punteada: zona de liguilla (Top 8) · * Bad&#39;s figura con 14 PJ y −32 en el reporte oficial de la J-16</div>
+    </section>
+
+    <section class="slide" data-slide="pfa-1">
+      <div class="eyebrow">Primera Fuerza A · Jornada 2</div><h2 class="slide-title">RESULTADOS · PRIMERA A · PARTE 1</h2><p class="slide-sub">Primeros cinco marcadores del fin de semana.</p>
+      <div class="table-wrap"><table class="results cmp5"><thead><tr><th>Local</th><th>Marcador</th><th>Visitante</th></tr></thead><tbody>
+        <tr class="hot"><td class="local">Sarabia</td><td class="score">8 – 2</td><td class="visitor">Atl. Libertad</td></tr>
+        <tr><td class="local">Pescados</td><td class="score">1 – 3</td><td class="visitor">Pumas</td></tr>
+        <tr><td class="local">Bravos</td><td class="score">1 – 2</td><td class="visitor">Boca Jr</td></tr>
+        <tr class="draw"><td class="local">Molinos</td><td class="score">3 – 3</td><td class="visitor">Jardín</td></tr>
+        <tr><td class="local">Nápoles</td><td class="score">4 – 1</td><td class="visitor">Correcaminos</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section class="slide" data-slide="pfa-2">
+      <div class="eyebrow">Primera Fuerza A · Jornada 2</div><h2 class="slide-title">RESULTADOS · PRIMERA A · PARTE 2</h2><p class="slide-sub">Trece goles en el P.S.G. vs Everton y goleada visitante de Coyotes Neza.</p>
+      <div class="table-wrap"><table class="results cmp5"><thead><tr><th>Local</th><th>Marcador</th><th>Visitante</th></tr></thead><tbody>
+        <tr class="hot"><td class="local">P.S.G.</td><td class="score">7 – 6</td><td class="visitor">Everton</td></tr>
+        <tr><td class="local">Racing</td><td class="score">1 – 0</td><td class="visitor">Barrio Unido</td></tr>
+        <tr><td class="local">Victoria FC</td><td class="score">1 – 2</td><td class="visitor">Col. F.C.</td></tr>
+        <tr class="hot"><td class="local">Máquina del Mal</td><td class="score">1 – 8</td><td class="visitor">Coyotes Neza</td></tr>
+      </tbody></table></div>
+      <div class="source-note">54 goles en 9 partidos de la Primera Fuerza A · Promedio de 6.0 goles por encuentro</div>
+    </section>
+
+    <section class="slide" data-slide="pfa-destacados">
+      <div class="eyebrow">Primera Fuerza A · Jornada 2 · Lo más destacado</div><h2 class="slide-title">LLUVIA DE GOLES EN PRIMERA A</h2><p class="slide-sub">Tres marcadores para el recuerdo en una jornada de 54 anotaciones.</p>
+      <div class="cards stagger">
+        <div class="card"><h3>Partidazo · 13 goles</h3><div class="big-score">7 – 6</div><div class="big-name">P.S.G. vs Everton</div><p>Juego de locura de principio a fin. P.S.G. suma su segunda victoria consecutiva; Everton cae pese a marcar seis.</p></div>
+        <div class="card"><h3>Goleada en casa</h3><div class="big-score">8 – 2</div><div class="big-name">Sarabia</div><p>Aplasta a Atl. Libertad en su debut y llega a 4 puntos con +6 en diferencia de goles tras dos fechas.</p></div>
+        <div class="card"><h3>Goleada de visita</h3><div class="big-score">1 – 8</div><div class="big-name">Coyotes Neza</div><p>Arrasa a domicilio a Máquina del Mal y arranca con 3 puntos y +7 de diferencia en su primer marcador reportado.</p></div>
+      </div>
+      <div class="note-box"><div class="lbl">Paso perfecto tras dos jornadas</div><div class="val">Cuatro clubes suman 6 de 6 puntos con los marcadores reportados: Nápoles (+5), Racing (+4), P.S.G. (+2) y Boca Jr (+2).</div></div>
+    </section>
+
+    <section class="slide" data-slide="cierre">
+      <div class="eyebrow">Tercer Tiempo · Programa 87 · Despedida 2026</div><h2 class="slide-title">¡GRACIAS POR UN GRAN 2026!</h2><p class="slide-sub">Cerramos el año con Don Elmer, su Carrilla y toda la afición de Perote.</p>
+      <div class="champ-banner">
+        <div class="champ-kicker">Último programa del año · 28 de diciembre de 2026</div>
+        <div class="champ-title">DON ELMER Y SU <span>CARRILLA</span></div>
+        <div class="champ-sub">¡Felices fiestas y nos vemos en el 2027 con más Tercer Tiempo!</div>
+        <p class="champ-desc">Gracias a los jugadores, delegados, ligas y a toda la comunidad que nos acompañó programa tras programa durante este 2026. ¡Lo mejor viene en el cierre del torneo!</p>
+      </div>
+    </section>
+
+    <nav class="nav"><div class="keys">Navegación: <b>←</b> <b>→</b> · <b>Espacio</b> · <b>F</b> pantalla completa</div><div class="dots" id="dots"></div></nav>
+  </main>
+  <div class="mobile-nav"><button id="prevBtn" type="button">‹ Anterior</button><button id="nextBtn" type="button">Siguiente ›</button></div>
+  <script>
+    // Índice de entrada para escalonar las animaciones
+    document.querySelectorAll('tbody tr, .stagger > *').forEach((el) => {
+      el.style.setProperty('--i', [...el.parentElement.children].indexOf(el))
+    })
+  </script>
+  <script src="../52/logos.js"></script>
+  <script src="../52/deck.js"></script>
+</body>
+</html>
