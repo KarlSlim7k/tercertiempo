@@ -153,6 +153,7 @@
     .pfa-card .pv{font:700 44px/1.05 "Oswald",sans-serif;color:var(--cream);margin:5px 0 4px}
     .pfa-card .pv span{color:var(--gold)}
     .pfa-card p{font-size:16px;line-height:1.35;color:var(--dim)}
+    #snow{position:absolute;inset:0;width:1280px;height:720px;pointer-events:none;z-index:40}
   </style>
 </head>
 <body>
@@ -197,9 +198,9 @@
         <tr class="hi"><td class="team">Tiburones</td><td>16</td><td>15</td><td>10</td><td class="pts">11</td><td>−15</td><td>−15</td><td class="up">▲ 1</td></tr>
         <tr><td class="team">Aferrados</td><td>15</td><td>16</td><td>10</td><td class="pts">10</td><td>−15</td><td>−15</td><td class="down">▼ 1</td></tr>
         <tr><td class="team">Manchester</td><td>17</td><td>17</td><td>6</td><td class="pts">6</td><td>−38</td><td>−38</td><td class="same">=</td></tr>
-        <tr><td class="team">Bad&#39;s<span class="ast">*</span></td><td>18</td><td>18</td><td>4</td><td class="pts">4</td><td>−32</td><td>−32</td><td class="same">=</td></tr>
+        <tr><td class="team">Bad&#39;s</td><td>18</td><td>18</td><td>4</td><td class="pts">4</td><td>−32</td><td>−37</td><td class="same">=</td></tr>
       </tbody></table></div>
-      <div class="source-note">Resaltados: equipos que jugaron partido pendiente · * Bad&#39;s figura con 14 PJ y −32 en el reporte oficial J-16</div>
+      <div class="source-note">Resaltados: equipos que jugaron partido pendiente · Tabla oficial con los 18 clubes en 15 PJ</div>
     </section>
 
     <section class="slide" data-slide="movimientos">
@@ -282,7 +283,7 @@
         <div class="nt grn"><h3>Al acecho del Top 8</h3><div class="k">Guerrero y Molinos · 23 pts</div><p>Ambos cierran a solo 2 puntos de Halcones (25). Dep. Guerrero tiene la ventaja en goles (+9 vs −5).</p></div>
         <div class="nt sky"><h3>Juárez dejó ir aire</h3><div class="k">32 pts · +2 sobre 3.º</div><p>Con el 1–1 ante Pinochos no aseguró el subliderato: Red Bull&#39;s (30, +19) y Galaxi (29) siguen cerca.</p></div>
         <div class="nt grn"><h3>El tapado: Ranger&#39;s</h3><div class="k">13.º · 17 pts · +8 DG</div><p>Sumó 10 de sus últimos 15 puntos y tiene mejor diferencia de goles (+8) que Sabinal, Arsenal y Molinos.</p></div>
-        <div class="nt ros"><h3>Parte baja</h3><div class="k">Tiburones 11 · Aferrados 10</div><p>El 3–3 sacó a Tiburones del 16.º lugar. Manchester (6, −38) y Bad&#39;s (4, −32) siguen en el sótano.</p></div>
+        <div class="nt ros"><h3>Parte baja</h3><div class="k">Tiburones 11 · Aferrados 10</div><p>El 3–3 sacó a Tiburones del 16.º lugar. Manchester (6, −38) y Bad&#39;s (4, −37) siguen en el sótano.</p></div>
       </div>
     </section>
 
@@ -308,6 +309,7 @@
       <div class="source-note">Acumulado con los 7 marcadores reportados de J-1 y los 9 de J-2 · Pendientes de J-1: Coyotes vs Molinos y Viveros vs Pescados</div>
     </section>
 
+    <canvas id="snow" width="1280" height="720" aria-hidden="true"></canvas>
     <nav class="nav"><div class="keys">Navegación: <b>←</b> <b>→</b> · <b>Espacio</b> · <b>F</b> pantalla completa</div><div class="dots" id="dots"></div></nav>
   </main>
   <div class="mobile-nav"><button id="prevBtn" type="button">‹ Anterior</button><button id="nextBtn" type="button">Siguiente ›</button></div>
@@ -316,6 +318,60 @@
     document.querySelectorAll('tbody tr, .stagger > *, .notes > *').forEach((el) => {
       el.style.setProperty('--i', [...el.parentElement.children].indexOf(el))
     })
+    // Copos de nieve sutiles para cierre de año
+    ;(() => {
+      const c = document.getElementById('snow'), ctx = c.getContext('2d')
+      const W = 1280, H = 720, N = 56
+      const flakes = Array.from({ length: N }, (_, i) => ({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: i % 5 === 0 ? 4.5 + Math.random() * 2.5 : 1.5 + Math.random() * 2.6,
+        vy: 0.45 + Math.random() * 0.95,
+        vx: (Math.random() - 0.5) * 0.35,
+        phase: Math.random() * Math.PI * 2,
+        sway: 0.35 + Math.random() * 0.65,
+        a: 0.25 + Math.random() * 0.45,
+        star: i % 5 === 0,
+        rot: Math.random() * Math.PI,
+        vrot: (Math.random() - 0.5) * 0.015,
+      }))
+      function drawStar(x, y, r, rot, a) {
+        ctx.save()
+        ctx.translate(x, y)
+        ctx.rotate(rot)
+        ctx.strokeStyle = `rgba(245,241,232,${a})`
+        ctx.lineWidth = 1.2
+        ctx.lineCap = 'round'
+        for (let k = 0; k < 3; k++) {
+          ctx.beginPath()
+          ctx.moveTo(-r, 0)
+          ctx.lineTo(r, 0)
+          ctx.stroke()
+          ctx.rotate(Math.PI / 3)
+        }
+        ctx.restore()
+      }
+      function tick(t) {
+        ctx.clearRect(0, 0, W, H)
+        for (const f of flakes) {
+          f.y += f.vy
+          f.x += f.vx + Math.sin(t * 0.001 * f.sway + f.phase) * 0.35
+          f.rot += f.vrot
+          if (f.y > H + 10) { f.y = -10; f.x = Math.random() * W }
+          if (f.x > W + 10) f.x = -10
+          if (f.x < -10) f.x = W + 10
+          if (f.star) drawStar(f.x, f.y, f.r, f.rot, f.a)
+          else {
+            ctx.beginPath()
+            ctx.fillStyle = `rgba(245,241,232,${f.a})`
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2)
+            ctx.fill()
+          }
+        }
+        requestAnimationFrame(tick)
+      }
+      requestAnimationFrame(tick)
+    })()
   </script>
   <script src="../52/logos.js"></script>
   <script src="../52/deck.js"></script>

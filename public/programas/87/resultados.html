@@ -85,6 +85,7 @@
     .slide.active .cover h1{animation-delay:.15s}
     .slide.active .cover-copy{animation-delay:.35s}
     .slide.active .cover-item{animation:rise .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 120ms + 300ms)}
+    #snow{position:absolute;inset:0;width:1280px;height:720px;pointer-events:none;z-index:40}
   </style>
 </head>
 <body>
@@ -155,10 +156,10 @@
           <tr class="mov-up"><td class="pos">15</td><td class="team">Tiburones<span class="badge-up">▲1</span></td><td class="num">15</td><td class="num pts">11</td><td class="num">−15</td></tr>
           <tr><td class="pos">16</td><td class="team">Aferrados<span class="badge-dn">▼1</span></td><td class="num">15</td><td class="num pts">10</td><td class="num">−15</td></tr>
           <tr><td class="pos">17</td><td class="team">Manchester</td><td class="num">15</td><td class="num pts">6</td><td class="num">−38</td></tr>
-          <tr><td class="pos">18</td><td class="team">Bad&#39;s<span class="ast">*</span></td><td class="num">14</td><td class="num pts">4</td><td class="num">−32</td></tr>
+          <tr><td class="pos">18</td><td class="team">Bad&#39;s</td><td class="num">15</td><td class="num pts">4</td><td class="num">−37</td></tr>
         </tbody></table></div>
       </div>
-      <div class="source-note">Línea punteada: zona de liguilla (Top 8) · * Bad&#39;s figura con 14 PJ y −32 en el reporte oficial de la J-16</div>
+      <div class="source-note">Tabla oficial · Los 18 equipos cierran con 15 juegos jugados · Línea punteada: zona de liguilla (Top 8)</div>
     </section>
 
     <section class="slide" data-slide="pfa-1">
@@ -194,15 +195,16 @@
     </section>
 
     <section class="slide" data-slide="cierre">
-      <div class="eyebrow">Tercer Tiempo · Programa 87 · Despedida 2026</div><h2 class="slide-title">¡GRACIAS POR UN GRAN 2026!</h2><p class="slide-sub">Cerramos el año con Don Elmer, su Carrilla y toda la afición de Perote.</p>
+      <div class="eyebrow">Tercer Tiempo · Programa 87 · Cierre 2026</div><h2 class="slide-title">¡GRACIAS POR ESTE 2026!</h2><p class="slide-sub">Cerramos el año agradeciendo cada programa compartido con ustedes.</p>
       <div class="champ-banner">
-        <div class="champ-kicker">Último programa del año · 28 de diciembre de 2026</div>
-        <div class="champ-title">DON ELMER Y SU <span>CARRILLA</span></div>
-        <div class="champ-sub">¡Felices fiestas y nos vemos en el 2027 con más Tercer Tiempo!</div>
-        <p class="champ-desc">Gracias a los jugadores, delegados, ligas y a toda la comunidad que nos acompañó programa tras programa durante este 2026. ¡Lo mejor viene en el cierre del torneo!</p>
+        <div class="champ-kicker">87 programas realizados · Tercer Tiempo</div>
+        <div class="champ-title">¡FELIZ <span>2027</span>!</div>
+        <div class="champ-sub">Gracias por acompañarnos programa tras programa durante todo el 2026</div>
+        <p class="champ-desc">A nuestra audiencia, jugadores, delegados, ligas y amigos: les deseamos un 2027 lleno de salud, éxitos y mucho deporte. ¡Nos vemos el próximo año con más Tercer Tiempo!</p>
       </div>
     </section>
 
+    <canvas id="snow" width="1280" height="720" aria-hidden="true"></canvas>
     <nav class="nav"><div class="keys">Navegación: <b>←</b> <b>→</b> · <b>Espacio</b> · <b>F</b> pantalla completa</div><div class="dots" id="dots"></div></nav>
   </main>
   <div class="mobile-nav"><button id="prevBtn" type="button">‹ Anterior</button><button id="nextBtn" type="button">Siguiente ›</button></div>
@@ -211,6 +213,60 @@
     document.querySelectorAll('tbody tr, .stagger > *').forEach((el) => {
       el.style.setProperty('--i', [...el.parentElement.children].indexOf(el))
     })
+    // Copos de nieve sutiles para cierre de año
+    ;(() => {
+      const c = document.getElementById('snow'), ctx = c.getContext('2d')
+      const W = 1280, H = 720, N = 56
+      const flakes = Array.from({ length: N }, (_, i) => ({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: i % 5 === 0 ? 4.5 + Math.random() * 2.5 : 1.5 + Math.random() * 2.6,
+        vy: 0.45 + Math.random() * 0.95,
+        vx: (Math.random() - 0.5) * 0.35,
+        phase: Math.random() * Math.PI * 2,
+        sway: 0.35 + Math.random() * 0.65,
+        a: 0.25 + Math.random() * 0.45,
+        star: i % 5 === 0,
+        rot: Math.random() * Math.PI,
+        vrot: (Math.random() - 0.5) * 0.015,
+      }))
+      function drawStar(x, y, r, rot, a) {
+        ctx.save()
+        ctx.translate(x, y)
+        ctx.rotate(rot)
+        ctx.strokeStyle = `rgba(245,241,232,${a})`
+        ctx.lineWidth = 1.2
+        ctx.lineCap = 'round'
+        for (let k = 0; k < 3; k++) {
+          ctx.beginPath()
+          ctx.moveTo(-r, 0)
+          ctx.lineTo(r, 0)
+          ctx.stroke()
+          ctx.rotate(Math.PI / 3)
+        }
+        ctx.restore()
+      }
+      function tick(t) {
+        ctx.clearRect(0, 0, W, H)
+        for (const f of flakes) {
+          f.y += f.vy
+          f.x += f.vx + Math.sin(t * 0.001 * f.sway + f.phase) * 0.35
+          f.rot += f.vrot
+          if (f.y > H + 10) { f.y = -10; f.x = Math.random() * W }
+          if (f.x > W + 10) f.x = -10
+          if (f.x < -10) f.x = W + 10
+          if (f.star) drawStar(f.x, f.y, f.r, f.rot, f.a)
+          else {
+            ctx.beginPath()
+            ctx.fillStyle = `rgba(245,241,232,${f.a})`
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2)
+            ctx.fill()
+          }
+        }
+        requestAnimationFrame(tick)
+      }
+      requestAnimationFrame(tick)
+    })()
   </script>
   <script src="../52/logos.js"></script>
   <script src="../52/deck.js"></script>
